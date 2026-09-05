@@ -168,11 +168,19 @@ export const welcomeInfo = (adminUrl = "") => ({
 
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
-				{
-		version: "2.0.3 - 18 July, 2026",
+					{
+		version: "2.0.4 - 5 September, 2026",
 		type: "new",
 		list: [
-			"<strong>Update:</strong> Add 7+ new blocks.",
+			"<strong>New:</strong>Added 7+ New Blocks",			
+		],
+	},
+				{
+		version: "2.0.3 - 8 July, 2026",
+		type: "update",
+		list: [
+			"<strong>Update:</strong> Added compatibility with WordPress 7.0",
+			"<strong>Update:</strong>  Minor UI improvements.",
 			
 		],
 	},
@@ -207,6 +215,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 		"Box Shadow & Hover Shadow",
 		"Responsive Design",
 		"One-Click Copy Functionality",
+		"Added 7+ New Blocks."
 	],
 });
 
