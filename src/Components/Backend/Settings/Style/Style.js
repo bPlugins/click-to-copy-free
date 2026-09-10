@@ -15,6 +15,7 @@ import { produce } from "immer";
 import options from "../../../../utils/options";
 import { __ } from "@wordpress/i18n";
 import { BorderControl } from "../../../../../../bpl-tools/Components/Deprecated";
+import AdvertiseCard from "../../../../../../bpl-tools/ProControls/AdvertiseCard";
 
 
 
@@ -41,6 +42,8 @@ const Style = ({ setAttributes, attributes}) => {
   return (
     
         <>
+        <AdvertiseCard planLink="/wp-admin/admin.php?page=click-to-copy-dashboard#/pricing"/>
+
           {elements?.label && forms !== "form4" && (
             <PanelBody
               className="bPlPanelBody"

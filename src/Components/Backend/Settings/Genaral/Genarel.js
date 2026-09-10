@@ -8,6 +8,7 @@ import { HelpPanel } from "../../../../../../bpl-tools/Components";
 import { checkForm } from "../../../../utils/functions";
 import options from "../../../../utils/options";
 import { __ } from "@wordpress/i18n";
+import AdvertiseCard from "../../../../../../bpl-tools/ProControls/AdvertiseCard"
 
 const Genarel = ({ attributes, setAttributes }) => {
   const { input, elements, forms } = attributes;
@@ -74,6 +75,8 @@ const Genarel = ({ attributes, setAttributes }) => {
             updateObject("elements", "text", val);
           }}
         />
+        <AdvertiseCard planLink="/wp-admin/admin.php?page=click-to-copy-dashboard#/pricing"/>
+
       </PanelBody>
       
 
@@ -82,14 +85,18 @@ const Genarel = ({ attributes, setAttributes }) => {
         title={__("Select a Themes", "clipboard")}
         initialOpen={false}
       >
-        <SelectControl
+        {/* <SelectControl
           label={__("Select Form", "clipboard")}
           labelPosition="side"
           value={forms}
           options={options?.forms}
           onChange={(val) => { setAttributes({ forms: val, ...checkForm(val) })}}
-        />
+        /> */}
+        <AdvertiseCard planLink="/wp-admin/admin.php?page=click-to-copy-dashboard#/pricing"/>
+
       </PanelBody>
+        <AdvertiseCard planLink="/wp-admin/admin.php?page=click-to-copy-dashboard#/pricing"/>
+
     </>
   );
 };

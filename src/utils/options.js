@@ -10,7 +10,6 @@ const options = {
 		{ label: __('Theme-2', 'mail-collections'), value: 'form2' },
 		{ label: __('Theme-3', 'mail-collections'), value: 'form3' },
 		{ label: __('Theme-4', 'mail-collections'), value: 'form4' },
-		{ label: __('Theme-5', 'mail-collections'), value: 'form5' }
 		
 		
 	],
