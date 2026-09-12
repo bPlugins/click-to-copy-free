@@ -1,12 +1,9 @@
 import {
   PanelBody,
   ToggleControl,
-  SelectControl,
   __experimentalInputControl as InputControl,
 } from "@wordpress/components";
 import { HelpPanel } from "../../../../../../bpl-tools/Components";
-import { checkForm } from "../../../../utils/functions";
-import options from "../../../../utils/options";
 import { __ } from "@wordpress/i18n";
 import AdvertiseCard from "../../../../../../bpl-tools/ProControls/AdvertiseCard"
 
@@ -17,6 +14,7 @@ const Genarel = ({ attributes, setAttributes }) => {
     newAttr[key] = val;
     setAttributes({ [attr]: newAttr });
   };
+
   return (
    
      <>

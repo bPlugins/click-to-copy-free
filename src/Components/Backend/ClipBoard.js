@@ -42,7 +42,7 @@ const handleCopy = (e) => {
         feedback();
       })
       .catch((err) => {
-        console.error("Clipboard API failed, trying fallback", err);
+        // console.error("Clipboard API failed, trying fallback", err);
         fallbackCopy();
       });
   } else {

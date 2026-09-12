@@ -7,7 +7,7 @@
 
 		const Style = ({ attributes, EleId }) => {
 
-			const { labelColor, labelTypo, inputTypo, inputColors, inputPadding, inputBorder, btnTypo, btnColors, btnBorder, btnPadding, hoverContent,styles={...defaulStyle} } = attributes;
+			const { labelColor, labelTypo, inputTypo, inputColors, inputPadding, inputBorder, btnTypo, btnColors, btnBorder, btnPadding, hoverContent} = attributes;
 
 			const mainEle = `#${EleId}`;
 			const parentElement = `${mainEle} .form`;

@@ -26,8 +26,6 @@ if (function_exists('ctc_fs')) {
     define('CTC_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
     define('CTC_DIR_PATH', plugin_dir_path(__FILE__));
     define('CTC_HAS_FREE', 'click-to-copy/click-to-copy-block.php' === plugin_basename(__FILE__));
-    // define('CTC_HAS_PRO', 'click-to-copy-pro/click-to-copy-block.php' === plugin_basename(__FILE__));
-
 
     // Freemius Code
     if (!function_exists('ctc_fs')) {
