@@ -29,9 +29,9 @@ const Edit = props => {
 
     useEffect(() => tabController(), [isSelected]);
 
-    const labelEl = <RichText tagName="div" className='label' value={input?.label} onChange={val => setAttributes({ input: { ...input, label: val } })} placeholder='Title Here' inlineToolbar />
+    const labelEl = <RichText tagName="div" className='label' value={input?.label} onChange={val => setAttributes({ input: { ...input, label: val } })} placeholder={__('Title Here', 'click-to-copy')} inlineToolbar />
 
-    const InputEl = <RichText tagName="div" ref={divRef} className='text' value={(forms === "form1" && copied) ? __("Copied", "clipboard") : input?.offerContent} onChange={val => setAttributes({ input: { ...input, offerContent: val } })} placeholder='Input your content' />
+    const InputEl = <RichText tagName="div" ref={divRef} className='text' value={(forms === "form1" && copied) ? __("Copied", "click-to-copy") : input?.offerContent} onChange={val => setAttributes({ input: { ...input, offerContent: val } })} placeholder={__('Input your content', 'click-to-copy')} />
 
 
 

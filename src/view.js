@@ -34,7 +34,7 @@
 		const InputEl = (
 			<div className="text" ref={divRef}>
 			{forms === "form1" && copied ? (
-				__("Copied", "clipboard")
+				__("Copied", "click-to-copy")
 			) : (
 				<div dangerouslySetInnerHTML={{ __html: input?.offerContent }} />
 			)}

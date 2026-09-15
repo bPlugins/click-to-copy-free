@@ -9,7 +9,7 @@
  * License:           GPLv3
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.txt
  * Plugin URI: https://wordpress.org/plugins/click-to-copy/
- * Text Domain:       clipboard
+ * Text Domain:       click-to-copy
  * @fs_free_only      /vendor/freemius-lite
  */
 if (!defined('ABSPATH')) {
@@ -107,17 +107,19 @@ if (function_exists('ctc_fs')) {
 
             // Initialize Gutenberg block & translations
             public function onInit() {
+                load_plugin_textdomain( 'click-to-copy', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+
                 register_block_type(__DIR__ . '/build');
 
                 wp_set_script_translations(
                     'ctcb-click-to-copy-editor-script',
-                    'clipboard',
+                    'click-to-copy',
                     plugin_dir_path(__FILE__) . 'languages'
                 );
 
                 wp_set_script_translations(
                     'ctcb-click-to-copy-view-script',
-                    'clipboard',
+                    'click-to-copy',
                     plugin_dir_path(__FILE__) . 'languages'
                 );
             }
@@ -156,11 +158,11 @@ if (function_exists('ctc_fs')) {
 				$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 
 				if ( ! wp_verify_nonce( $nonce, 'ctc_save_uninstall_option' ) ) {
-					wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'clipboard' ) ], 403 );
+					wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'click-to-copy' ) ], 403 );
 				}
 
 				if ( ! current_user_can( 'manage_options' ) ) {
-					wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'clipboard' ) ], 403 );
+					wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'click-to-copy' ) ], 403 );
 				}
 
 				$raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
@@ -171,8 +173,8 @@ if (function_exists('ctc_fs')) {
 				wp_send_json_success( [
 					'enabled' => $enabled,
 					'message' => $enabled
-						? __( 'Data deletion enabled.', 'clipboard' )
-						: __( 'Data will be preserved on uninstall.', 'clipboard' ),
+						? __( 'Data deletion enabled.', 'click-to-copy' )
+						: __( 'Data will be preserved on uninstall.', 'click-to-copy' ),
 				] );
 			}
 

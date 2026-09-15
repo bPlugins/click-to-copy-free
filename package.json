@@ -14,7 +14,7 @@
     "format": "wp-scripts format",
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
-    "i18n-pot": "wp i18n make-pot . languages/info-cards.pot --exclude=\"src\" && cp ./languages/info-cards.pot ./languages/info-cards-en_US.po",
+    "i18n-pot": "wp i18n make-pot . languages/click-to-copy.pot && cp ./languages/click-to-copy.pot ./languages/click-to-copy-en_US.po",
     "i18n-json": "wp i18n make-json languages/ --no-purge",
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",

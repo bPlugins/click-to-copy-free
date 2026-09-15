@@ -1,4 +1,5 @@
 
+import { __ } from '@wordpress/i18n';
 import icons from '../../../utils/icons';
 const Button = ({ attributes, handleCopy }) => {
 
@@ -14,7 +15,7 @@ const Button = ({ attributes, handleCopy }) => {
         {
             elements?.text && <>
                 <div className="btnText">
-                    Copy
+                    {__('Copy', 'click-to-copy')}
                 </div>
             </>
         }

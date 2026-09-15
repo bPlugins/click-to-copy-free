@@ -24,14 +24,14 @@ const Genarel = ({ attributes, setAttributes }) => {
       />
       <PanelBody
         className="bPlPanelBody ctcBPanelBody"
-        title={__("Input", "clipboard")}
+        title={__("Input", "click-to-copy")}
         initialOpen={false}
       >
 
 
         <InputControl
           className="mt10"
-          label={__("Content", "clipboard")}
+          label={__("Content", "click-to-copy")}
           labelPosition="top"
           value={input?.offerContent}
           onChange={(val) => updateObject("input", "offerContent", val)}
@@ -40,14 +40,14 @@ const Genarel = ({ attributes, setAttributes }) => {
 
       <PanelBody
         className="bPlPanelBody"
-        title={__("Elements", "clipboard")}
+        title={__("Elements", "click-to-copy")}
         initialOpen={false}
       >
         {forms !== "form4" && (
           <>
             <ToggleControl
               className="mt10"
-              label={__("Label", "clipboard")}
+              label={__("Label", "click-to-copy")}
               checked={elements?.label}
               onChange={(val) => {
                 updateObject("elements", "label", val);
@@ -56,7 +56,7 @@ const Genarel = ({ attributes, setAttributes }) => {
 
             <ToggleControl
               className="mt10"
-              label={__("Icon", "clipboard")}
+              label={__("Icon", "click-to-copy")}
               checked={elements?.icon}
               onChange={(val) => {
                 updateObject("elements", "icon", val);
@@ -67,7 +67,7 @@ const Genarel = ({ attributes, setAttributes }) => {
 
         <ToggleControl
           className="mt10"
-          label={__("Text", "clipboard")}
+          label={__("Text", "click-to-copy")}
           checked={elements?.text}
           onChange={(val) => {
             updateObject("elements", "text", val);
@@ -80,11 +80,11 @@ const Genarel = ({ attributes, setAttributes }) => {
 
       <PanelBody
         className="bPlPanelBody"
-        title={__("Select a Themes", "clipboard")}
+        title={__("Select a Themes", "click-to-copy")}
         initialOpen={false}
       >
         {/* <SelectControl
-          label={__("Select Form", "clipboard")}
+          label={__("Select Form", "click-to-copy")}
           labelPosition="side"
           value={forms}
           options={options?.forms}

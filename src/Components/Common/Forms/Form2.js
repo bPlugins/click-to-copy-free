@@ -15,7 +15,7 @@ const Form2 = ({ attributes, labelEl, InputEl, handleCopy, copied }) => {
             <Button attributes={attributes} handleCopy={handleCopy} />
         </div>
 
-        {copied && <div className='message'>{__('Copied', 'clipboard')}</div>}
+        {copied && <div className='message'>{__('Copied', 'click-to-copy')}</div>}
 
     </div>
 }

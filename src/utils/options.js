@@ -5,23 +5,23 @@ import icons from './icons';
 const options = {
 
 	forms: [
-		{ label: __('Default', 'mail-collections'), value: 'default' },
-		{ label: __('Theme-1', 'mail-collections'), value: 'form1' },
-		{ label: __('Theme-2', 'mail-collections'), value: 'form2' },
-		{ label: __('Theme-3', 'mail-collections'), value: 'form3' },
-		{ label: __('Theme-4', 'mail-collections'), value: 'form4' },
+		{ label: __('Default', 'click-to-copy'), value: 'default' },
+		{ label: __('Theme-1', 'click-to-copy'), value: 'form1' },
+		{ label: __('Theme-2', 'click-to-copy'), value: 'form2' },
+		{ label: __('Theme-3', 'click-to-copy'), value: 'form3' },
+		{ label: __('Theme-4', 'click-to-copy'), value: 'form4' },
 		
 		
 	],
 
 	layouts: [
-		{ label: __('Vertical', 'block-directory'), value: 'vertical', icon: icons.verticalLine },
-		{ label: __('Horizontal', 'block-directory'), value: 'horizontal', icon: icons.horizontalLine }
+		{ label: __('Vertical', 'click-to-copy'), value: 'vertical', icon: icons.verticalLine },
+		{ label: __('Horizontal', 'click-to-copy'), value: 'horizontal', icon: icons.horizontalLine }
 	],
 
 	generalStyleTabs: [
-		{ name: 'general', title: __('General', 'block-directory') },
-		{ name: 'style', title: __('Style', 'block-directory') }
+		{ name: 'general', title: __('General', 'click-to-copy') },
+		{ name: 'style', title: __('Style', 'click-to-copy') }
 	],
 
 	pxUnit: (def = 0) => ({ value: 'px', label: 'px', default: def }),

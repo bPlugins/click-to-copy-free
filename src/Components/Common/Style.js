@@ -57,7 +57,7 @@
 				}
 
 				${parentElemenDefault} .inputForm .copyText .subBtn::before {
-					content: "${__("Copied", 'clipboard')}";
+					content: "${__("Copied", 'click-to-copy')}";
 				}
 
 				${parentElemenDefault} .inputForm .copyText.active .subBtn::before {

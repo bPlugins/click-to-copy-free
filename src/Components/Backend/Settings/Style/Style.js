@@ -47,12 +47,12 @@ const Style = ({ setAttributes, attributes}) => {
           {elements?.label && forms !== "form4" && (
             <PanelBody
               className="bPlPanelBody"
-              title={__("Label", "clipboard")}
+              title={__("Label", "click-to-copy")}
               initialOpen={false}
             >
               <Typography
                 className="mb10"
-                label={__("Typography", "clipboard")}
+                label={__("Typography", "click-to-copy")}
                 value={labelTypo}
                 onChange={(val) => {
                   setAttributes({ labelTypo: val });
@@ -62,7 +62,7 @@ const Style = ({ setAttributes, attributes}) => {
 
               <ColorControl
                 className=""
-                label={__("Color", "clipboard")}
+                label={__("Color", "click-to-copy")}
                 value={labelColor}
                 onChange={(val) => setAttributes({ labelColor: val })}
               />
@@ -71,12 +71,12 @@ const Style = ({ setAttributes, attributes}) => {
 
           <PanelBody
             className="bPlPanelBody"
-            title={__("Input", "clipboard")}
+            title={__("Input", "click-to-copy")}
             initialOpen={false}
           >
             <Typography
               className="mb10"
-              label={__("Typography", "clipboard")}
+              label={__("Typography", "click-to-copy")}
               value={inputTypo}
               onChange={(val) => {
                 setAttributes({ inputTypo: val });
@@ -86,7 +86,7 @@ const Style = ({ setAttributes, attributes}) => {
 
             <ColorsControl
               className="mb20"
-              label={__("Colors", "clipboard")}
+              label={__("Colors", "click-to-copy")}
               value={inputColors}
               onChange={(val) => {
                 setAttributes({ inputColors: val });
@@ -96,7 +96,7 @@ const Style = ({ setAttributes, attributes}) => {
             {forms !== "form4" && (
               <>
                 <BoxControl
-                  label={__("Padding", "clipboard")}
+                  label={__("Padding", "click-to-copy")}
                   values={inputPadding}
                   onChange={(val) => setAttributes({ inputPadding: val })}
                   resetValues={{
@@ -110,7 +110,7 @@ const Style = ({ setAttributes, attributes}) => {
 
                 <BorderControl
                   className="mt10"
-                  label={__("Border", "clipboard")}
+                  label={__("Border", "click-to-copy")}
                   value={inputBorder}
                   onChange={(val) => {
                     setAttributes({ inputBorder: val });
@@ -123,12 +123,12 @@ const Style = ({ setAttributes, attributes}) => {
           {forms !== "form4" && (
             <PanelBody
               className="bPlPanelBody"
-              title={__("Button", "clipboard")}
+              title={__("Button", "click-to-copy")}
               initialOpen={false}
             >
               <Typography
                 className="mb10"
-                label={__("Typography", "clipboard")}
+                label={__("Typography", "click-to-copy")}
                 value={btnTypo}
                 onChange={(val) => {
                   setAttributes({
@@ -141,7 +141,7 @@ const Style = ({ setAttributes, attributes}) => {
 
               <ColorsControl
                 className="mb20"
-                label={__("Colors", "clipboard")}
+                label={__("Colors", "click-to-copy")}
                 value={btnColors}
                 onChange={(val) => {
                   setAttributes({
@@ -153,7 +153,7 @@ const Style = ({ setAttributes, attributes}) => {
 
               <BorderControl
                 className="mt10 mb10"
-                label={__("Border", "clipboard")}
+                label={__("Border", "click-to-copy")}
                 value={btnBorder}
                 onChange={(val) => {
                   setAttributes({ btnBorder: val });
@@ -161,7 +161,7 @@ const Style = ({ setAttributes, attributes}) => {
               />
 
               <BoxControl
-                label={__("Padding", "clipboard")}
+                label={__("Padding", "click-to-copy")}
                 values={btnPadding}
                 onChange={(val) => setAttributes({ btnPadding: val })}
                 resetValues={{
@@ -178,12 +178,12 @@ const Style = ({ setAttributes, attributes}) => {
           {forms === "form4" && (
             <PanelBody
               className="bPlPanelBody"
-              title={__("Hover content", "clipboard")}
+              title={__("Hover content", "click-to-copy")}
               initialOpen={false}
             >
               <Typography
                 className="mb10"
-                label={__("Typography", "clipboard")}
+                label={__("Typography", "click-to-copy")}
                 value={hoverContent?.typo}
                 onChange={(val) => {
                   setAttributes({
@@ -195,7 +195,7 @@ const Style = ({ setAttributes, attributes}) => {
 
               <ColorsControl
                 className="mb20"
-                label={__("Colors", "clipboard")}
+                label={__("Colors", "click-to-copy")}
                 value={hoverContent?.colors}
                 onChange={(val) => {
                   setAttributes({

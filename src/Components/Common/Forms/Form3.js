@@ -12,7 +12,7 @@ const Form3 = ({ attributes, labelEl, InputEl, handleCopy, copied }) => {
             <Email attributes={attributes} InputEl={InputEl} />
         </div>
         <Button attributes={attributes} handleCopy={handleCopy} />
-        {copied && <div className='message'>{__('Copied', 'clipboard')}</div>}
+        {copied && <div className='message'>{__('Copied', 'click-to-copy')}</div>}
 
     </div>
 }

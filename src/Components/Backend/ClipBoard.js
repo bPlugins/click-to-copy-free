@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useRef, useState } from "react";
 import "./ClipBoard.scss";
 
@@ -21,7 +22,7 @@ const handleCopy = (e) => {
     setCopied(true);
 
     if (tooltip.current) {
-      tooltip.current.innerHTML = "Copied Successfully!";
+      tooltip.current.innerHTML = __("Copied Successfully!", "click-to-copy");
       tooltip.current.classList.add("copied");
     }
 
@@ -29,7 +30,7 @@ const handleCopy = (e) => {
       setCopied(false);
 
       if (tooltip.current) {
-        tooltip.current.innerHTML = "Copy To Clipboard";
+        tooltip.current.innerHTML = __("Copy To Clipboard", "click-to-copy");
         tooltip.current.classList.remove("copied");
       }
     }, 1500);
@@ -64,7 +65,7 @@ const handleCopy = (e) => {
       <div className="pfbFrontShortCodeInner">
         <div className="pfbFrontShortCodeInputWrapper">
           <span ref={tooltip} className="tooltip">
-            Copy To Clipboard
+            {__("Copy To Clipboard", "click-to-copy")}
           </span>
 
           <div className="pfbFrontShortCodeInput">
@@ -97,7 +98,7 @@ const handleCopy = (e) => {
           </div>
         </div>
         <div className="pfbFrontShortCodeHeader">
-          <span>Copy the shortcode and use it anywhere.</span>
+          <span>{__("Copy the shortcode and use it anywhere.", "click-to-copy")}</span>
         </div>
       </div>
     </div>

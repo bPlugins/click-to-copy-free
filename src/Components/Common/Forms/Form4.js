@@ -11,7 +11,7 @@ const Form4 = ({ attributes, handleCopy, InputEl, copied }) => {
                 <Email attributes={attributes} InputEl={InputEl} />
             </div>
             <div className='hoverContent'>
-                {copied ? __("Copied", "clipboard") : __("Click to copy", "clipboard")}
+                {copied ? __("Copied", "click-to-copy") : __("Click to copy", "click-to-copy")}
             </div>
         </div>
     </div>

@@ -1,4 +1,5 @@
-  import { produce } from "immer";
+import { produce } from "immer";
+import { __ } from "@wordpress/i18n";
 
   export const getBoxValue = (object) => Object.values(object).join(" ");
 
@@ -680,7 +681,7 @@
 
          export const toolTipPresets = [
     {
-      label: "Default",
+      label: __("Default", "click-to-copy"),
       value: "default",
       img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopydefault.png",
       height: "auto",
@@ -688,7 +689,7 @@
       isPro:false
     },
     {
-      label: "Theme-1",
+      label: __("Theme-1", "click-to-copy"),
       value: "form1",
       img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme1.png",
       height: "auto",
@@ -696,7 +697,7 @@
       isPro:false
     },
     {
-      label: "Theme-2",
+      label: __("Theme-2", "click-to-copy"),
       value: "form2",
       img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme2.png",
       height: "auto",
@@ -704,7 +705,7 @@
       isPro:false
     },
     {
-      label: "Theme-3",
+      label: __("Theme-3", "click-to-copy"),
       value: "form3",
       img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme3.png",
       height: "auto",
@@ -712,7 +713,7 @@
       isPro:false
     },
     {
-      label: "Theme-4",
+      label: __("Theme-4", "click-to-copy"),
       value: "form4",
       img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme4.png",
       height: "auto",

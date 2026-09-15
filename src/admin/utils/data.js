@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { chatgptPromptIcon, clickToCopyIcon, codeBlockIcon, neonCouponIcon, paletteSwatchesIcon, progressRingIcon, secretApiKeyIcon, terminalInstallIcon } from "../../utils/icons";
 
 const slug = 'click-to-copy';
@@ -8,10 +9,10 @@ export const dashboardInfo = (info) => {
 
 
 	return {
-    name: `Click To Copy`,
-    displayName: `Click To Copy Copy Text or Code to Clipboard Instantly`,
+    name: __('Click To Copy', 'click-to-copy'),
+    displayName: __('Click To Copy Copy Text or Code to Clipboard Instantly', 'click-to-copy'),
     description:
-      "The Click To Copy Block plugin allows users to easily copy text or code snippets with a single click, enhancing engagement and simplifying content sharing on your WordPress site .",
+      __("The Click To Copy Block plugin allows users to easily copy text or code snippets with a single click, enhancing engagement and simplifying content sharing on your WordPress site .", 'click-to-copy'),
     slug,
     version,
     displayOurPlugins: true,
@@ -40,7 +41,7 @@ export const dashboardInfo = (info) => {
     deleteDataOnUninstall,
     uninstallNonce,
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", 'click-to-copy'),
       url: `wp-admin/post-new.php?post_type=page&title=Click To Copy &content=<!-- wp:ctcb/click-to-copy {"cId":"34f719d5-7"} /-->&nonce=${nonce}`,
     },
   };
@@ -48,118 +49,118 @@ export const dashboardInfo = (info) => {
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
-	keywords: ["One-Click Copy", "Shortcode", "15+ Themes"],
-	keywordsLabel: "Features",
+	keywords: [__("One-Click Copy", "click-to-copy"), __("Shortcode", "click-to-copy"), __("15+ Themes", "click-to-copy")],
+	keywordsLabel: __("Features", "click-to-copy"),
 
 	// Getting Started tabbed steps
 	gettingStarted: {
 		tabs: [
 			{
 				key: "gutenberg",
-				label: "Gutenberg",
+				label: __("Gutenberg", "click-to-copy"),
 				steps: [
 					{
 						num: 1,
-						title: "Add the Block",
-						body: "Open the block editor. Click <strong>+</strong> or type <strong>/Click To Copy</strong>.",
-						link: { url: `${adminUrl}post-new.php`, label: "Open Editor" },
+						title: __("Add the Block", "click-to-copy"),
+						body: __("Open the block editor. Click <strong>+</strong> or type <strong>/Click To Copy</strong>.", "click-to-copy"),
+						link: { url: `${adminUrl}post-new.php`, label: __("Open Editor", "click-to-copy") },
 					},
 					{
 						num: 2,
-						title: "Pick a Theme",
-						body: "Choose a default style or one of the <strong>15+ ready-made themes</strong>.",
+						title: __("Pick a Theme", "click-to-copy"),
+						body: __("Choose a default style or one of the <strong>15+ ready-made themes</strong>.", "click-to-copy"),
 					},
 					{
 						num: 3,
-						title: "Add Your Content",
-						body: "Enter the text or code snippet you want visitors to copy with one click.",
+						title: __("Add Your Content", "click-to-copy"),
+						body: __("Enter the text or code snippet you want visitors to copy with one click.", "click-to-copy"),
 					},
 					{
 						num: 4,
-						title: "Style & Publish",
-						body: "Adjust the copy icon, label, colors, spacing, and hover effects, then publish.",
+						title: __("Style & Publish", "click-to-copy"),
+						body: __("Adjust the copy icon, label, colors, spacing, and hover effects, then publish.", "click-to-copy"),
 					},
 				],
 			},
 			{
 				key: "shortcode",
-				label: "Shortcode",
+				label: __("Shortcode", "click-to-copy"),
 				steps: [
 					{
 						num: 1,
-						title: "Create a ShortCode",
-						body: "Go to <strong>Click To Copy</strong> in your admin menu and click <strong>Add New</strong>.",
-						link: { url: `${adminUrl}post-new.php?post_type=ctc`, label: "Add New" },
+						title: __("Create a ShortCode", "click-to-copy"),
+						body: __("Go to <strong>Click To Copy</strong> in your admin menu and click <strong>Add New</strong>.", "click-to-copy"),
+						link: { url: `${adminUrl}post-new.php?post_type=ctc`, label: __("Add New", "click-to-copy") },
 					},
 					{
 						num: 2,
-						title: "Build & Publish",
-						body: "Add your content, configure the block, and <strong>Publish</strong> the post.",
+						title: __("Build & Publish", "click-to-copy"),
+						body: __("Add your content, configure the block, and <strong>Publish</strong> the post.", "click-to-copy"),
 					},
 					{
 						num: 3,
-						title: "Copy the Shortcode",
-						body: "Go to <strong>Click To Copy -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[ctc id=\"123\"]</code>).",
-						link: { url: `${adminUrl}edit.php?post_type=ctc`, label: "All ShortCodes" },
+						title: __("Copy the Shortcode", "click-to-copy"),
+						body: __("Go to <strong>Click To Copy -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[ctc id=\"123\"]</code>).", "click-to-copy"),
+						link: { url: `${adminUrl}edit.php?post_type=ctc`, label: __("All ShortCodes", "click-to-copy") },
 					},
 					{
 						num: 4,
-						title: "Paste & Display",
-						body: "Paste the shortcode into any post, page, widget, or page builder layout.",
+						title: __("Paste & Display", "click-to-copy"),
+						body: __("Paste the shortcode into any post, page, widget, or page builder layout.", "click-to-copy"),
 					},
 				],
 			},
 			{
 				key: "elementor",
-				label: "Elementor",
+				label: __("Elementor", "click-to-copy"),
 				steps: [
 					{
 						num: 1,
-						title: "Create a ShortCode",
-						body: "Go to <strong>Click To Copy -> Add New</strong> to build and publish a snippet, then copy its shortcode.",
-						link: { url: `${adminUrl}post-new.php?post_type=ctc`, label: "Add New" },
+						title: __("Create a ShortCode", "click-to-copy"),
+						body: __("Go to <strong>Click To Copy -> Add New</strong> to build and publish a snippet, then copy its shortcode.", "click-to-copy"),
+						link: { url: `${adminUrl}post-new.php?post_type=ctc`, label: __("Add New", "click-to-copy") },
 					},
 					{
 						num: 2,
-						title: "Edit with Elementor",
-						body: "Open any post or page in the <strong>Elementor</strong> editor.",
+						title: __("Edit with Elementor", "click-to-copy"),
+						body: __("Open any post or page in the <strong>Elementor</strong> editor.", "click-to-copy"),
 					},
 					{
 						num: 3,
-						title: "Add Shortcode Widget",
-						body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+						title: __("Add Shortcode Widget", "click-to-copy"),
+						body: __("Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.", "click-to-copy"),
 					},
 					{
 						num: 4,
-						title: "Paste Shortcode",
-						body: "Paste your shortcode (e.g., <code>[ctc id=\"123\"]</code>) into the widget input field and save your changes.",
+						title: __("Paste Shortcode", "click-to-copy"),
+						body: __("Paste your shortcode (e.g., <code>[ctc id=\"123\"]</code>) into the widget input field and save your changes.", "click-to-copy"),
 					},
 				],
 			},
 			{
 				key: "php",
-				label: "PHP",
+				label: __("PHP", "click-to-copy"),
 				steps: [
 					{
 						num: 1,
-						title: "Get the ID",
-						body: "Go to <strong>Click To Copy -> ShortCodes</strong> and note the <strong>ID</strong> of the snippet you want to embed.",
-						link: { url: `${adminUrl}edit.php?post_type=ctc`, label: "All ShortCodes" },
+						title: __("Get the ID", "click-to-copy"),
+						body: __("Go to <strong>Click To Copy -> ShortCodes</strong> and note the <strong>ID</strong> of the snippet you want to embed.", "click-to-copy"),
+						link: { url: `${adminUrl}edit.php?post_type=ctc`, label: __("All ShortCodes", "click-to-copy") },
 					},
 					{
 						num: 2,
-						title: "Copy PHP Function",
-						body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[ctc id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+						title: __("Copy PHP Function", "click-to-copy"),
+						body: __("Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[ctc id=\"YOUR_ID\"]'); ?&gt;</code></pre>", "click-to-copy"),
 					},
 					{
 						num: 3,
-						title: "Insert in Template",
-						body: "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
+						title: __("Insert in Template", "click-to-copy"),
+						body: __("Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.", "click-to-copy"),
 					},
 					{
 						num: 4,
-						title: "Replace ID & Save",
-						body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your snippet.",
+						title: __("Replace ID & Save", "click-to-copy"),
+						body: __("Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your snippet.", "click-to-copy"),
 					},
 				],
 			},
@@ -173,22 +174,22 @@ export const welcomeInfo = (adminUrl = "") => ({
 		version: "2.0.5 - 10 September, 2026",
 		type: "update",
 		list: [
-			"<strong>Update:</strong> Add Notice",			
+			__("<strong>Update:</strong> Add Notice", "click-to-copy"),			
 		],
 	},
 					{
 		version: "2.0.4 - 5 September, 2026",
 		type: "new",
 		list: [
-			"<strong>New:</strong>Added 7+ New Blocks",			
+			__("<strong>New:</strong>Added 7+ New Blocks", "click-to-copy"),			
 		],
 	},
 				{
 		version: "2.0.3 - 8 July, 2026",
 		type: "update",
 		list: [
-			"<strong>Update:</strong> Added compatibility with WordPress 7.0",
-			"<strong>Update:</strong>  Minor UI improvements.",
+			__("<strong>Update:</strong> Added compatibility with WordPress 7.0", "click-to-copy"),
+			__("<strong>Update:</strong>  Minor UI improvements.", "click-to-copy"),
 			
 		],
 	},
@@ -196,34 +197,34 @@ export const welcomeInfo = (adminUrl = "") => ({
 			version: "2.0.2- 22 June, 2026",
 			type: "update",
 			list: [
-				"<strong>Update:</strong> Added a modern and intuitive dashboard layout.",
+				__("<strong>Update:</strong> Added a modern and intuitive dashboard layout.", "click-to-copy"),
 			],
 		},
 		{
 			version: "2.0.1 - 29 Sep, 2025",
 			type: "New",
 			list: [
-				"<strong>New:</strong> Added 15+ stylish themes.",
+				__("<strong>New:</strong> Added 15+ stylish themes.", "click-to-copy"),
 			],
 		},
 	],
 	changelogsLimit: 6,
-	changelogsReadMoreLabel: "View More Changelogs",
+	changelogsReadMoreLabel: __("View More Changelogs", "click-to-copy"),
 
 	// Pro upsell bullets (free users only)
 	proFeatures: [
-		"Universal Shortcodes – Works with all page builders",
-		"15+ Ready-to-Use Themes",
-		"Customizable Copy Icon",
-		"Icon Size Control",
-		"Custom Label & Typography",
-		"Background Customization",
-		"Padding & Spacing Options",
-		"Border & Radius Control",
-		"Box Shadow & Hover Shadow",
-		"Responsive Design",
-		"One-Click Copy Functionality",
-		"Added 7+ New Blocks."
+		__("Universal Shortcodes – Works with all page builders", "click-to-copy"),
+		__("15+ Ready-to-Use Themes", "click-to-copy"),
+		__("Customizable Copy Icon", "click-to-copy"),
+		__("Icon Size Control", "click-to-copy"),
+		__("Custom Label & Typography", "click-to-copy"),
+		__("Background Customization", "click-to-copy"),
+		__("Padding & Spacing Options", "click-to-copy"),
+		__("Border & Radius Control", "click-to-copy"),
+		__("Box Shadow & Hover Shadow", "click-to-copy"),
+		__("Responsive Design", "click-to-copy"),
+		__("One-Click Copy Functionality", "click-to-copy"),
+		__("Added 7+ New Blocks.", "click-to-copy")
 	],
 });
 
@@ -233,141 +234,141 @@ export const demoInfo = {
 	demos: [
 		{
 			icon: clickToCopyIcon,
-			title: 'Default',
+			title: __('Default', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-default/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-1',
+			title: __('Theme-1', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-form-1/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-2',
+			title: __('Theme-2', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-form-2/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-3',
+			title: __('Theme-3', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-form-3/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-4',
+			title: __('Theme-4', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-4/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-5',
+			title: __('Theme-5', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-5/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-6',
+			title: __('Theme-6', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-6/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-7',
+			title: __('Theme-7', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-7/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-8',
+			title: __('Theme-8', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-8/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-9',
+			title: __('Theme-9', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-9/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-10',
+			title: __('Theme-10', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-10/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-11',
+			title: __('Theme-11', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-11/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-12',
+			title: __('Theme-12', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-12/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-13',
+			title: __('Theme-13', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-13/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-14',
+			title: __('Theme-14', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-14/',
 		},
 		{
 			icon: clickToCopyIcon,
-			title: 'Theme-15',
+			title: __('Theme-15', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/form-15/',
 		},
 			{
 			icon: terminalInstallIcon,
-			title: 'Terminal-Install',
+			title: __('Terminal-Install', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-terminal-install/',
 		},
 		{
 			icon: secretApiKeyIcon,
-			title: 'Secret API Key',
+			title: __('Secret API Key', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-secret-api-key/',
 		},
 			{
 			icon: neonCouponIcon,
-			title: 'Neon Coupon',
+			title: __('Neon Coupon', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-neon-coupon/',
 		},
 		{
 			icon: paletteSwatchesIcon,
-			title: 'Palette Swatches',
+			title: __('Palette Swatches', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-palette-swatches/',
 		},
 		
 				{
 			icon: codeBlockIcon,
-			title: 'Code Block',
+			title: __('Code Block', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-code-block/',
 		},
 
 			{
 			icon: progressRingIcon,
-			title: 'Progress Ring',
+			title: __('Progress Ring', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-progress-ring/',
 		},
 			{
 			icon: chatgptPromptIcon,
-			title: 'ChatGPT Prompt',
+			title: __('ChatGPT Prompt', 'click-to-copy'),
 			type: 'iframe',
 					url: 'https://bblockswp.com/demo/click-to-copy-prompt-block/',
 		},
@@ -382,7 +383,7 @@ export const pricingInfo = {
   planId: 33923,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now ➜",
+    label: __("Buy Now ➜", "click-to-copy"),
   },
   featured: {
     selected: 3, // choose from licenses item
