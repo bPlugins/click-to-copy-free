@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Click to Copy
  * Description:       The Click To Copy Block plugin offers a seamless Gutenberg block for one-click content copying.
- * Version:           2.0.5
+ * Version:           2.0.6
  * Author:            bPlugins
  * Author URI:        http://bplugins.com
  * License:           GPLv3
@@ -21,7 +21,7 @@ if (function_exists('ctc_fs')) {
 } else {
 
     // Defined Constant
-    define('CTC_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === sanitize_text_field($_SERVER['HTTP_HOST']) ? time() : '2.0.5');
+    define('CTC_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === sanitize_text_field($_SERVER['HTTP_HOST']) ? time() : '2.0.6');
     define('CTC_DIR_URL', plugin_dir_url(__FILE__));
     define('CTC_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
     define('CTC_DIR_PATH', plugin_dir_path(__FILE__));
@@ -86,6 +86,7 @@ if (function_exists('ctc_fs')) {
 
         require_once CTC_DIR_PATH . '/inc/AdminMenu.php';
         require_once CTC_DIR_PATH . '/inc/ShortCode.php';
+        require_once CTC_DIR_PATH . 'inc/class-ctc-promo-banner.php';
 
     
 
@@ -183,6 +184,27 @@ if (function_exists('ctc_fs')) {
 
         new CTCBClickToCopy;
     }
+
+    function ctcPluginActionLinks( $links, $file ) {
+        if ( plugin_basename( __FILE__ ) === $file ) {
+            $goProLink = 'https://bplugins.com/products/click-to-copy/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+
+            $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
+                ? __( 'Upgrade to Pro', 'click-to-copy' )
+                : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'click-to-copy' );
+
+            $links['help-and-demos'] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                esc_url( $goProLink ),
+                'color:#d63638;font-weight:bold;',
+                $linkText
+            );
+        }
+
+        return $links;
+    }
+
+    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'ctcPluginActionLinks', 10, 2 );
 
     
 }
