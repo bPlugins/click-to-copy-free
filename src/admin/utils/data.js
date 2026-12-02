@@ -1,4 +1,4 @@
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { chatgptPromptIcon, clickToCopyIcon, codeBlockIcon, neonCouponIcon, paletteSwatchesIcon, progressRingIcon, secretApiKeyIcon, terminalInstallIcon } from "../../utils/icons";
 
 const slug = 'click-to-copy';
@@ -46,6 +46,55 @@ export const dashboardInfo = (info) => {
     },
   };
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (CTC\Admin\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: __('Click To Copy', 'click-to-copy'),
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'click-to-copy'),
+			licenses: [1, 3, null],
+			featured: 'unlimited',
+			cycles: ['lifetime'],
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 15+ ready-made themes, a custom copy icon and shortcodes that work anywhere.', 'click-to-copy')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('15+ Ready-Made Themes', 'click-to-copy'), description: __('Polished designs ready to drop into any page', 'click-to-copy') },
+					{ title: __('Custom Copy Icon', 'click-to-copy'), description: __('Swap the default icon for one that fits your brand', 'click-to-copy') },
+					{ title: __('Adjustable Icon Size', 'click-to-copy'), description: __('Scale the copy icon to suit any layout', 'click-to-copy') },
+					{ title: __('Background Styling', 'click-to-copy'), description: __('Full control over colours and backgrounds', 'click-to-copy') },
+					{ title: __('Shadow & Hover Effects', 'click-to-copy'), description: __('Add depth with box and hover shadows', 'click-to-copy') },
+					{ title: __('Shortcode Anywhere', 'click-to-copy'), description: __('Works in Elementor, widgets and PHP templates', 'click-to-copy') }
+				]
+			},
+			pricingUrl: `https://bplugins.com/products/click-to-copy/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'click-to-copy'),
+				endDate
+			)
+		}
+	};
+};
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
@@ -169,6 +218,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
+		{
+			version: "2.0.7 - 02 December, 2026",
+			type: "new",
+			list: [
+				__("<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.", "click-to-copy"),
+			],
+		},
 		{
 			version: "2.0.6",
 			type: "update",
