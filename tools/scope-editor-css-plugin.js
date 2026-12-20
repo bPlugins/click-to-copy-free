@@ -17,6 +17,15 @@
  * - build/admin-dashboard.css: bpl-tools Admin/Settings `.dangerBadge` is dropped (this plugin uses only the
  *   Settings classes, not the bpl-tools Settings page that renders the badge).
  *
+ * - Rules for bpl-tools parts this plugin never renders are dropped (WordPress.org LIB-4). Each class
+ *   below was checked against the built bundles (also for class names built at runtime):
+ *   index.css: date picker (.CalendarDay*, .DayPickerNavigation*), help-panel tooltip/rate-us
+ *   (.help .helpItem, .helpTooltip, .rateUs), .bPlAutoTab, .bPlToolbar, .bPlColorPopover,
+ *   .bPlCustomPopover*, .flex1-6, items-panel classes and unused .gap/.mt/.mb/.ml/.mr sizes.
+ *   admin-dashboard.css: video modal, Settings confirm modal / danger zone / cleanup / status,
+ *   pricing licence switcher and loaders, .bPlDashboardButtons/Container/DemosGallery.
+ *   .fcPlanPro stays: FeatureCompare builds it as `fcPlan${name}` for the "pro" plan.
+ *
  * Runs after minification.
  */
 const postcss = require('postcss');
@@ -25,8 +34,12 @@ const FILES = ['index.css', 'index-rtl.css'];
 const INSIDE = ':where(.bPlTabPanel,.bPlDropdownPopover)';
 const UTILITY = /^\.(gap|mt|mb|ml|mr)\d+$/;
 
+const UNUSED_EDITOR = /\.(CalendarDay\w*|DayPickerNavigation\w*|help|helpItem|helpTooltip|rateUs|bPlAutoTab|bPlToolbar|bPlColorPopover|bPlCustomPopover\w*|flex[1-6]|bplItemTitle|addItem|itemAction|duplicateItem|removeItem|gap(0|3|5|10|15|20|35)|m[tb](0|3|15|30|35)|m[lr](0|3|5|10|15|20|30|35))(?![\w-])/;
+const UNUSED_DASHBOARD = /\.(dangerBadge|bPlVideoModal\w*|closeModal|settingsStatus\w*|dangerZone|isArmed|settingsCardBody|cleanup\w*|settingsWarn|settingsConfirmModal|confirm\w*|pricingLicense\w*|pricingMultiPlanFeatures|pricingFeatureCheck|pricingLoadingSpinner|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|fcSpinner|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|actions)(?![\w-])/;
+
 const scopeSelector = (sel) => {
 	const s = sel.trim();
+	if (UNUSED_EDITOR.test(s)) return null;
 	if (/svg\.bPlBlockIcon$/.test(s)) return null;
 	if (s === '.edit-post-visual-editor .editor-styles-wrapper') return null;
 	if (/\.onSale\b|\.bPlNowEditing\b/.test(s)) return null;
@@ -36,7 +49,7 @@ const scopeSelector = (sel) => {
 };
 
 const DASHBOARD_FILES = ['admin-dashboard.css', 'admin-dashboard-rtl.css'];
-const dashboardSelector = (sel) => (/\.dangerBadge\b/.test(sel) ? null : sel.trim());
+const dashboardSelector = (sel) => (UNUSED_DASHBOARD.test(sel) ? null : sel.trim());
 
 const scopeCss = (css, map = scopeSelector) => {
 	const root = postcss.parse(css);

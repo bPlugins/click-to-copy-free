@@ -1,8 +1,21 @@
 
 
 
+// The saved icon colour and size go into SVG attributes, so they are checked first (WordPress.org SEC-4).
+// Plain colours (hex, rgb/rgba, hsl/hsla, var(--…), named) pass unchanged; anything else, such as url(…),
+// is left out (no stroke attribute): browsers already ignore an invalid stroke, so old blocks look the same. Sizes must be a number (optionally with a CSS unit). The saved
+// attribute itself is never rewritten.
+const SAFE_COLOR = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%+\-deg/]+\)|var\(--[\w-]+\)|[a-z]+)$/i;
+export const iconColor = (c) => ('string' === typeof c && SAFE_COLOR.test(c.trim()) ? c.trim() : undefined);
+const SAFE_SIZE = /^\d*\.?\d+(px|em|rem|%|vw|vh|pt)?$/i;
+export const iconSize = (s) => {
+	if ('number' === typeof s) return Number.isFinite(s) && s >= 0 ? s : undefined;
+	if ('string' === typeof s && SAFE_SIZE.test(s.trim())) return s.trim();
+	return undefined;
+};
+
 const icons = {
-	iconCopy: (color, size) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 32 32" enableBackground="new 0 0 32 32" xmlSpace="preserve"><rect x="13" y="9" fill="currentColor" stroke={color} strokeWidth="2" strokeMiterlimit="10" width="14" height="18" /><polyline fill="none" stroke={color} strokeWidth="2" strokeMiterlimit="10" points="11,23 5,23 5,5 19,5 19,7 " />
+	iconCopy: (color, size) => <svg xmlns="http://www.w3.org/2000/svg" width={iconSize(size)} height={iconSize(size)} viewBox="0 0 32 32" enableBackground="new 0 0 32 32" xmlSpace="preserve"><rect x="13" y="9" fill="currentColor" stroke={iconColor(color)} strokeWidth="2" strokeMiterlimit="10" width="14" height="18" /><polyline fill="none" stroke={iconColor(color)} strokeWidth="2" strokeMiterlimit="10" points="11,23 5,23 5,5 19,5 19,7 " />
 	</svg>,
 	copy: <svg width="25px" height="25px" viewBox="0 0 15 15" >
 		<path fillRule="evenodd" clipRule="evenodd"

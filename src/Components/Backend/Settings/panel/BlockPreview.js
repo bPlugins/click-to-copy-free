@@ -16,7 +16,7 @@ const BlockPreview = ({ options, value, onChange, }) => {
   };
 
   return (
-    <div className="bPlBlockPreviewWrapper">
+    <div className="ctcbBlockPreviewWrapper">
       {options?.map((theme, idx) => (
         <div key={idx}>
           <div>

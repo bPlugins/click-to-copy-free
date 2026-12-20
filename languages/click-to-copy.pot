@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T07:01:11+00:00\n"
+"POT-Creation-Date: 2026-12-20T09:22:35+00:00\n"
 "Project-Id-Version: Click to Copy 2.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/click-to-copy\n"
 "X-Domain: click-to-copy\n"
@@ -887,34 +887,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "View More Changelogs"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "10+ extra ready-made themes (15+ in total)"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "7 extra copy blocks: Terminal Install, Secret API Key, Neon Coupon, Palette Swatches, Code Block, Progress Ring, ChatGPT Prompt"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Custom copy icon"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Separate icon size and colour"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Box shadow and hover shadow"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Hover colours and hover borders"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Margin controls"
 msgstr ""
 
 #: build/admin-dashboard.js:1

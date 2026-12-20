@@ -144,7 +144,7 @@ const Style = ({ setAttributes, attributes}) => {
                 onChange={(val) => {
                   setAttributes({
                     btnColors: val,
-                    btnIcon: { ...btnIcon, color: btnColors?.color },
+                    btnIcon: { ...btnIcon, color: val?.color },
                   });
                 }}
               />

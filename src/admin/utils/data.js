@@ -235,17 +235,6 @@ export const welcomeInfo = (adminUrl = "") => ({
 	],
 	changelogsLimit: 6,
 	changelogsReadMoreLabel: __("View More Changelogs", "click-to-copy"),
-
-	// Pro upsell bullets (free users only)
-	proFeatures: [
-		__("10+ extra ready-made themes (15+ in total)", "click-to-copy"),
-		__("7 extra copy blocks: Terminal Install, Secret API Key, Neon Coupon, Palette Swatches, Code Block, Progress Ring, ChatGPT Prompt", "click-to-copy"),
-		__("Custom copy icon", "click-to-copy"),
-		__("Separate icon size and colour", "click-to-copy"),
-		__("Box shadow and hover shadow", "click-to-copy"),
-		__("Hover colours and hover borders", "click-to-copy"),
-		__("Margin controls", "click-to-copy"),
-	],
 });
 
 export const demoInfo = {

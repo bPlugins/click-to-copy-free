@@ -4,11 +4,6 @@ html:has(.wp-block-ctcb-click-to-copy) {
 	scroll-behavior: smooth;
 }
 
-// Dashicon
-.wp-block-ctcb-click-to-copy .dashicons {
-	font-family: dashicons !important;
-}
-
 .wp-block-ctcb-click-to-copy input:focus {
 	outline: none;
 	box-shadow: none;
