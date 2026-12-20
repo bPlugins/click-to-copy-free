@@ -28,8 +28,8 @@ jobs:
     name: Old-user guard (block contract + integrity)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Block attributes / defaults unchanged
@@ -45,7 +45,7 @@ jobs:
       matrix:
         php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -65,12 +65,13 @@ jobs:
     name: ESLint (no new warnings)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --ignore-scripts
+      # Lockfile was generated with legacy peer deps (react-justified-grid peer conflict).
+      - run: npm ci --ignore-scripts --legacy-peer-deps
       # Baseline: 0 errors, 3 warnings (ClipBoard.js x2, Common/Style.js x1). Do not raise this number.
       - run: npx eslint src --max-warnings 3
 
@@ -79,15 +80,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # src/ imports ../bpl-tools, so check both out side by side.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: click-to-copy
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: bPlugins/bpl-tools
           ref: ${{ github.event.inputs.bpl_tools_ref }}
           path: bpl-tools
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -96,10 +97,12 @@ jobs:
             bpl-tools/package-lock.json
       - name: Install bpl-tools runtime deps
         working-directory: bpl-tools
-        run: npm ci --omit=dev --ignore-scripts
+        # bpl-tools package.json and package-lock.json are out of sync upstream, so `npm ci` cannot work.
+        # `npm install --no-save` keeps locked versions where in range; @wordpress/* are webpack externals anyway.
+        run: npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-save --no-audit --no-fund
       - name: Install plugin deps
         working-directory: click-to-copy
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --legacy-peer-deps
       - name: Build into a temp dir (committed build/ is never touched)
         working-directory: click-to-copy
         run: npx wp-scripts build --webpack-copy-php --output-path="$RUNNER_TEMP/fresh-build"
@@ -127,12 +130,12 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           coverage: none
-          tools: composer
+          tools: composer, cs2pr
       - name: Install PHPCS + standards
         run: |
           composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
@@ -145,5 +148,5 @@ jobs:
         run: |
           "$(composer global config bin-dir --absolute --quiet)/phpcs" \
             --standard=.github/phpcs.xml.dist \
-            --report-full --report-summary --report-width=140 \
+            --report-full --report-summary --report-width=140 --report-checkstyle="$RUNNER_TEMP/phpcs.xml" \
             click-to-copy-block.php inc includes src/render.php

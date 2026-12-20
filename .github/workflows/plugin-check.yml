@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Stage shipped files
         run: bash .github/scripts/stage-dist.sh "$RUNNER_TEMP/dist"
       - uses: wordpress/plugin-check-action@v1
