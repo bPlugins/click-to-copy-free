@@ -5,7 +5,7 @@ import {
 } from "@wordpress/components";
 import { HelpPanel } from "../../../../../../bpl-tools/Components";
 import { __ } from "@wordpress/i18n";
-import AdvertiseCard from "../../../../../../bpl-tools/ProControls/AdvertiseCard"
+import ProCard from "./ProCard";
 
 const Genarel = ({ attributes, setAttributes }) => {
   const { input, elements, forms } = attributes;
@@ -76,7 +76,7 @@ const Genarel = ({ attributes, setAttributes }) => {
       </PanelBody>
 
       {/* Pricing page URL printed by PHP (click-to-copy-block.php): the dashboard for admins, else bplugins.com. */}
-      <AdvertiseCard planLink={window.ctcbEditor?.pricingUrl || "https://bplugins.com/products/click-to-copy/pricing/"} />
+      <ProCard planLink={window.ctcbEditor?.pricingUrl || "https://bplugins.com/products/click-to-copy/pricing/"} />
 
     </>
   );

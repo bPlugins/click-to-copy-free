@@ -12,7 +12,7 @@
   import icons from "../../../utils/icons";
   import Genarel from "./Genaral/Genarel";
   import Style from "./Style/Style";
-  import BlockPreview from "./panel/BlockPreview ";
+  import BlockPreview from "./panel/BlockPreview";
   import { BBlocksAds } from "../../../../../bpl-tools/Components";
   const { generalStyleTabs } = options;
 

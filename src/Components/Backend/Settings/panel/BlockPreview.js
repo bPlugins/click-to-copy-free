@@ -21,8 +21,8 @@ const BlockPreview = ({ options, value, onChange, }) => {
         <div key={idx}>
           <div>
             <Button
-              className={`bPl-previewBtn ${
-                value === theme.value ? "bPl-activeBtn" : ""
+              className={`ctcbPreviewBtn ${
+                value === theme.value ? "ctcbPreviewBtnActive" : ""
               }`}
               onClick={() => handleButtonClick(theme.value, idx, theme.content)}
               // onMouseEnter={() => handleMouseInteraction(idx, true)}

@@ -53,9 +53,9 @@ Everything in the free version, plus:
 -  10+ extra ready-made themes (15+ in total)
 -  7 extra copy blocks: Terminal Install, Secret API Key, Neon Coupon, Palette Swatches, Code Block, Progress Ring, ChatGPT Prompt
 -  Custom copy icon
--  Icon size and colour control
+-  Separate icon size and colour
 -  Box shadow and hover shadow
--  Hover colours and borders
+-  Hover colours and hover borders
 -  Margin controls
 
 
@@ -75,9 +75,9 @@ See the features that make Click-To-Copy the **Best Click-To-Copy for WordPress*
 
 * **Configure** — Setting up the plugin is a very simple process. Users can adjust various settings according to their needs. You can customize things using the user-friendly interface. Additionally, <a href="https://bplugins.com/docs/click-to-copy" target="_blank">**the documentation**</a> for the plugin is excellent and gives you a thorough rundown of each feature.
 
-* **Forms** — Users can choose from different forms based on their needs.
+* **Designs** — Pick the Default design or one of 4 ready-made themes from the block toolbar.
 
-* **Customize** — Users are able to change the appearance of various forms as per their requirements. Layout, typeface and color can all be changed. To further enhance the user experience, it is also possible to add and remove the most used custom fields
+* **Customize** — Change the typography, colors, padding, borders and radius, and show or hide the label, the copy icon and the button text.
 
 * **Customer Service** — Our staff is always available to assist you. It's easy for users to <a href="https://bplugins.com/support" target="_blank">**ask questions**</a> and get quick answers.
 
@@ -119,7 +119,7 @@ Used only when an administrator turns on "Load Google Fonts" (Click To Copy > He
 Terms: https://developers.google.com/terms — Privacy: https://policies.google.com/privacy
 
 = Freemius checkout =
-Only when an administrator clicks a "Buy Now" or upgrade button on the plugin's Pricing page, the Freemius checkout opens in a new browser tab (checkout.freemius.com) to buy Click to Copy Pro. Nothing is sent before that click.
+Only when an administrator clicks a "Buy Now", "Get Pro" or upgrade button on the plugin's Pricing or Feature Comparison page (Click To Copy > Help And Demo), the Freemius checkout opens in a new browser tab (checkout.freemius.com) to buy Click to Copy Pro. Nothing is sent before that click.
 Terms: https://freemius.com/terms/ — Privacy: https://freemius.com/privacy/
 
 = bPlugins demos and documentation =
@@ -128,7 +128,7 @@ Terms: https://bplugins.com/terms-of-service/ — Privacy: https://bplugins.com/
 
 == Source Code & Build ==
 
-The JavaScript and CSS in the `build` folder are compiled from the human-readable source code that is included in the `src` folder of this plugin, and from the shared bPlugins component library bpl-tools.
+The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not included in the plugin zip. It is in the public repository below (tag 2.0.8), together with the shared bPlugins component library bpl-tools (tag v3.0.0).
 
 * Plugin source: https://github.com/bPlugins/click-to-copy-free/tree/2.0.8
 * bpl-tools source: https://github.com/bPlugins/bpl-tools/tree/v3.0.0
@@ -138,6 +138,13 @@ To build:
 1. Place the two repositories side by side: `click-to-copy/` and `bpl-tools/` in the same parent folder.
 2. In `bpl-tools/`: `npm install --legacy-peer-deps`
 3. In `click-to-copy/`: `npm ci --legacy-peer-deps && npm run build`
+
+Bundled third-party code and fonts:
+
+* bpl-tools (bPlugins), GPL-2.0-or-later: https://github.com/bPlugins/bpl-tools
+* Immer, MIT: https://github.com/immerjs/immer
+* React Router, MIT: https://github.com/remix-run/react-router
+* Lato and Roboto fonts (dashboard only), SIL Open Font License 1.1: https://fonts.google.com/specimen/Lato, https://fonts.google.com/specimen/Roboto (licence texts in `build/fonts/`)
 
 == Installation ==
 
@@ -184,9 +191,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Screenshots ==
 
-1. Preview-1
-2. Preview-2
-3. Block settings
+1. Free Designs: Default and Themes 1 to 4
+2. Pro Themes (Click to Copy Pro)
+3. Block Settings
 4. Terminal Install (Pro)
 5. Secret API Key (Pro)
 6. Neon Coupon (Pro)
@@ -204,6 +211,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Update: Block API version 3.
 * Fix: Security hardening of the block output, the [ctc] shortcode and the dashboard's Start Now link.
 * Fix: [ctc] without an id no longer shows a PHP warning.
+* Fix: Deleting the plugin no longer fails on sites that used the Freemius opt-in of 2.0.7 (data is kept).
+* Fix: The block's CSS no longer changes pages that do not show the block (smooth scrolling and focus outlines).
+* Fix: Italian translations of the editor and dashboard load again.
+* Update: Removed the dashboard Blocks tab and the unused Pro badges; Pro demos are marked "(Pro)".
+* Update: immer 11 and React Router 7.18.
 
 = 2.0.7 - 02 December, 2026 =
 * Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
@@ -247,18 +259,5 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Upgrade Notice ==
 
-= 1.0.4 - 24 June, 2025 =
-* Copied! Translation available;
-*Added 15+ stylish themes;
-
-= 1.0.3 - 23 June, 2025 =
-* Rich text is used to provide content on the backend.
-
-= 1.0.2 - 6 Oct, 24 =
-* Some problem fixed.
-
-= 1.0.1 =
-* New feature Form-4 added.
-
-= 1.0.0 =
-* Initial Release
+= 2.0.8 =
+WordPress.org guideline update: no remote requests without your action, Google Fonts only when enabled, security fixes. Your blocks, shortcodes and settings are kept.

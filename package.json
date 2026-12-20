@@ -1,4 +1,3 @@
-
 {
   "name": "click-to-copy",
   "version": "0.1.0",
@@ -14,7 +13,7 @@
     "format": "wp-scripts format",
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
-    "i18n-pot": "wp i18n make-pot . languages/click-to-copy.pot && cp ./languages/click-to-copy.pot ./languages/click-to-copy-en_US.po",
+    "i18n-pot": "wp i18n make-pot . languages/click-to-copy.pot --exclude=node_modules,src,tools,.github,.claude",
     "i18n-json": "wp i18n make-json languages/ --no-purge",
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
@@ -23,12 +22,12 @@
   },
   "dependencies": {
     "@wordpress/components": "^29.0.0",
-    "immer": "^10.1.1",
+    "immer": "^11.2.15",
     "react-ace": "^13.0.0",
     "react-hot-toast": "^2.5.2",
     "react-justified-grid": "^1.0.0",
     "react-responsive-masonry": "^2.3.0",
-    "react-router-dom": "^7.7.0",
+    "react-router-dom": "^7.18.8",
     "react-sortable-hoc": "^2.0.0",
     "react-toastify": "^10.0.6",
     "select-pure": "^0.6.2",

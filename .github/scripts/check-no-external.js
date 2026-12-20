@@ -29,6 +29,7 @@ const files = [
 	...walk(path.join(root, 'build')),
 	...walk(path.join(root, 'inc')),
 	path.join(root, 'click-to-copy-block.php'),
+	path.join(root, 'uninstall.php'),
 ];
 
 for (const file of files) {

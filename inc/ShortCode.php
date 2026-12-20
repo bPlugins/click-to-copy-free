@@ -66,7 +66,7 @@ class CTCB_Shortcode {
 				'has_archive'         => false,
 				'hierarchical'        => false,
 				'capability_type'     => 'page',
-				'rewrite'             => [ 'slug' => 'apb' ],
+				'rewrite'             => false,
 				'supports'            => [ 'title', 'editor' ],
 				'template'            => [ [ 'ctcb/click-to-copy' ] ],
 				'template_lock'       => 'all',
@@ -160,9 +160,9 @@ class CTCB_Shortcode {
 	public function manage_posts_custom_columns( $column_name, $post_id ) {
 		if ( 'shortcode' === $column_name ) {
 			$post_id = absint( $post_id );
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_id ) . '">
-				<input value="[ctc id=' . esc_attr( $post_id ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_id ) . '\')">
-				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'click-to-copy' ) . '</span>
+			echo '<div class="ctcbAdminShortcode" id="ctcbAdminShortcode-' . esc_attr( $post_id ) . '">
+				<input value="[ctc id=' . esc_attr( $post_id ) . ']" onclick="ctcbCopyShortcode(\'' . esc_attr( $post_id ) . '\')">
+				<span class="ctcbTooltip">' . esc_html__( 'Copy To Clipboard', 'click-to-copy' ) . '</span>
 			</div>';
 		}
 	}

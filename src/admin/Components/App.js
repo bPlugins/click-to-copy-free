@@ -1,6 +1,7 @@
 		import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-		import Welcome from '../../../../bpl-tools/Admin/Welcome';
+		// Free variants (bpl-tools v3.0.0): no Pro plan badge, Pro ad panel or isPremium branches in the bundle.
+		import Welcome from '../../../../bpl-tools/Admin/Welcome/Free';
 		import Demos from '../../../../bpl-tools/Admin/Demos';
 		// The Base components take the product data as a prop: the bundled copy (utils/product-20412.json)
 		// is used, so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
@@ -8,12 +9,10 @@
 		import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 		import product from '../utils/product-20412.json';
 		import GoogleFontsSetting from './GoogleFontsSetting';
-	import Blocks from '../../../../bpl-tools/Admin/Blocks';
 
 
 		import Layout from './Layout';
 		import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
-import blocks from '../utils/blocks';
 
 		const App = (props) => {
 			const {adminUrl } = props;
@@ -24,16 +23,6 @@ import blocks from '../utils/blocks';
 						<Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
 						<Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
-						<Route path='blocks' element={<Blocks
-						{...props}
-						pageTitle='All Blocks'
-						allBlocks={blocks}
-						// disabledBlocks={data}
-						// status={internalStatus}
-						// onChange={saveToBackend}
-						/>
-					} />
-
 						<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
 					<Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />

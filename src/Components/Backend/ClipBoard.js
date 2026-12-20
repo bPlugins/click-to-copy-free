@@ -22,7 +22,7 @@ const handleCopy = (e) => {
     setCopied(true);
 
     if (tooltip.current) {
-      tooltip.current.innerHTML = __("Copied Successfully!", "click-to-copy");
+      tooltip.current.textContent = __("Copied Successfully!", "click-to-copy");
       tooltip.current.classList.add("copied");
     }
 
@@ -30,7 +30,7 @@ const handleCopy = (e) => {
       setCopied(false);
 
       if (tooltip.current) {
-        tooltip.current.innerHTML = __("Copy To Clipboard", "click-to-copy");
+        tooltip.current.textContent = __("Copy To Clipboard", "click-to-copy");
         tooltip.current.classList.remove("copied");
       }
     }, 1500);
@@ -61,14 +61,14 @@ const handleCopy = (e) => {
 };
 
   return (
-    <div className="pfbFrontShortCode">
-      <div className="pfbFrontShortCodeInner">
-        <div className="pfbFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="tooltip">
+    <div className="ctcbShortcode">
+      <div className="ctcbShortcodeInner">
+        <div className="ctcbShortcodeInputWrapper">
+          <span ref={tooltip} className="ctcbTooltip">
             {__("Copy To Clipboard", "click-to-copy")}
           </span>
 
-          <div className="pfbFrontShortCodeInput">
+          <div className="ctcbShortcodeInput">
             <input
               ref={inputRef}
               readOnly
@@ -77,7 +77,7 @@ const handleCopy = (e) => {
             />
           </div>
 
-          <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="ctcbShortcodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               "✓"
             ) : (
@@ -97,7 +97,7 @@ const handleCopy = (e) => {
             )}
           </div>
         </div>
-        <div className="pfbFrontShortCodeHeader">
+        <div className="ctcbShortcodeHeader">
           <span>{__("Copy the shortcode and use it anywhere.", "click-to-copy")}</span>
         </div>
       </div>

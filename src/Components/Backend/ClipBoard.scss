@@ -5,7 +5,7 @@ $textColor: #64748b;
 $inputBg: #ffffff;
 $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 
-.pfbFrontShortCode {
+.ctcbShortcode {
   padding: 12px 15px;
   background: $bgLight;
   border: 1px solid rgba($borderColor, 0.4);
@@ -16,7 +16,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
   max-width: 100%;
   box-sizing: border-box;
 
-  .pfbFrontShortCodeInner {
+  .ctcbShortcodeInner {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -24,34 +24,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     width: 100%;
   }
 
-  &.is-stacked {
-    padding: 12px;
-    margin: 10px 0;
-    width: 100%;
-
-    .pfbFrontShortCodeInner {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-    }
-
-    .pfbFrontShortCodeHeader {
-      span {
-        text-align: left;
-        font-size: 13px;
-        margin-bottom: 0;
-        white-space: normal;
-        line-height: 1.4;
-        text-wrap: nowrap;
-      }
-    }
-
-    .pfbFrontShortCodeInputWrapper {
-      min-width: 100%;
-    }
-  }
-
-  .pfbFrontShortCodeHeader {
+  .ctcbShortcodeHeader {
     margin-bottom: 0px;
     flex-shrink: 0;
 
@@ -65,7 +38,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
   }
 
-  .pfbFrontShortCodeInputWrapper {
+  .ctcbShortcodeInputWrapper {
     display: flex;
     align-items: center;
     background: $inputBg;
@@ -82,7 +55,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
       border-color: $primaryColor;
     }
 
-    .tooltip {
+    .ctcbTooltip {
       visibility: hidden;
       background-color: #1e293b;
       color: #fff;
@@ -114,14 +87,14 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
       }
     }
 
-    &:hover .tooltip,
-    .tooltip.copied {
+    &:hover .ctcbTooltip,
+    .ctcbTooltip.copied {
       visibility: visible;
       opacity: 1;
       bottom: calc(100% + 10px);
     }
 
-    .tooltip.copied {
+    .ctcbTooltip.copied {
       background-color: #00a32a;
       &::after {
         border-color: #00a32a transparent transparent transparent;
@@ -129,7 +102,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
   }
 
-  .pfbFrontShortCodeInput {
+  .ctcbShortcodeInput {
     flex-grow: 1;
     box-sizing: border-box;
     min-width: 0;
@@ -153,7 +126,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
   }
 
-  .pfbFrontShortCodeCopyBtn {
+  .ctcbShortcodeCopyBtn {
     flex-shrink: 0;
     display: flex;
     align-items: center;

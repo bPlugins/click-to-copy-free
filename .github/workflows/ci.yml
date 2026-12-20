@@ -151,7 +151,7 @@ jobs:
           "$(composer global config bin-dir --absolute --quiet)/phpcs" \
             --standard=.github/phpcs.xml.dist \
             --report-full --report-summary --report-width=140 --report-checkstyle="$RUNNER_TEMP/phpcs.xml" \
-            click-to-copy-block.php inc src/render.php
+            click-to-copy-block.php uninstall.php inc src/render.php
       - name: Annotate PHPCS findings
         if: always()
         run: |

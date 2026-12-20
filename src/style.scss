@@ -1,14 +1,15 @@
-// Common CSS
-html {
+// Common CSS. Only on pages that show the block (WordPress.org guideline: no rules for the whole site).
+// Pages with the block behave as before; other pages are no longer affected.
+html:has(.wp-block-ctcb-click-to-copy) {
 	scroll-behavior: smooth;
 }
 
 // Dashicon
-.dashicons {
+.wp-block-ctcb-click-to-copy .dashicons {
 	font-family: dashicons !important;
 }
 
-input:focus {
+.wp-block-ctcb-click-to-copy input:focus {
 	outline: none;
 	box-shadow: none;
 }

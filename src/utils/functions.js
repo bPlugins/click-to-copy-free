@@ -693,40 +693,35 @@ import previewTheme4 from "../images/clicktocopytheme4.png";
       value: "default",
       img: previewDefault,
       height: "auto",
-      width: "160px",
-      isPro:false
+      width: "160px"
     },
     {
       label: __("Theme-1", "click-to-copy"),
       value: "form1",
       img: previewTheme1,
       height: "auto",
-      width: "160px",
-      isPro:false
+      width: "160px"
     },
     {
       label: __("Theme-2", "click-to-copy"),
       value: "form2",
       img: previewTheme2,
       height: "auto",
-      width: "160px",
-      isPro:false
+      width: "160px"
     },
     {
       label: __("Theme-3", "click-to-copy"),
       value: "form3",
       img: previewTheme3,
       height: "auto",
-      width: "160px",
-      isPro:false
+      width: "160px"
     },
     {
       label: __("Theme-4", "click-to-copy"),
       value: "form4",
       img: previewTheme4,
       height: "auto",
-      width: "160px",
-      isPro:false
+      width: "160px"
     } 
     
   ];

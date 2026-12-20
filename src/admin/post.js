@@ -2,9 +2,9 @@ import { __ } from '@wordpress/i18n';
 
 import './post.scss';
 
-window.copyBPlAdminShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+window.ctcbCopyShortcode = id => {
+	var input = document.querySelector('#ctcbAdminShortcode-' + id + ' input');
+	var tooltip = document.querySelector('#ctcbAdminShortcode-' + id + ' .ctcbTooltip');
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');

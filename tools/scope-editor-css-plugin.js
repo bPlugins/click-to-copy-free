@@ -1,0 +1,75 @@
+/**
+ * Scopes the shared bpl-tools editor rules in the block's editor stylesheet to this plugin.
+ *
+ * build/index.css is the block's editorStyle, so it loads on every block editor screen. bpl-tools'
+ * Components/style.scss brings rules with generic or global selectors. bpl-tools itself is not
+ * changed (other products use it); the emitted index.css is rewritten instead (pattern from
+ * chart-block tools/scope-editor-css-plugin.js):
+ *
+ * - `svg.bPlBlockIcon` (block icon colour) is dropped: this block's icon (src/utils/icons.js) has no such class.
+ * - `.edit-post-visual-editor .editor-styles-wrapper { max-width }` is dropped (it changed every post's canvas).
+ * - `[data-align=full]` max-width only for this block's wrapper (`.wp-block-ctcb-click-to-copy`).
+ * - The `.gap*` / `.mt*` / `.mb*` / `.ml*` / `.mr*` utilities and `.components-button.has-icon .dashicon`
+ *   only inside the block's inspector tabs and bpl-tools popovers. `:where()` keeps their specificity.
+ * - Unused rules are dropped: `.bPlInspectorInfo .onSale` (sale notice) and `.bPlNowEditing`. The
+ *   `.bPlInspectorInfo` box itself stays: Settings.js renders it.
+ *
+ * - build/admin-dashboard.css: bpl-tools Admin/Settings `.dangerBadge` is dropped (this plugin uses only the
+ *   Settings classes, not the bpl-tools Settings page that renders the badge).
+ *
+ * Runs after minification.
+ */
+const postcss = require('postcss');
+
+const FILES = ['index.css', 'index-rtl.css'];
+const INSIDE = ':where(.bPlTabPanel,.bPlDropdownPopover)';
+const UTILITY = /^\.(gap|mt|mb|ml|mr)\d+$/;
+
+const scopeSelector = (sel) => {
+	const s = sel.trim();
+	if (/svg\.bPlBlockIcon$/.test(s)) return null;
+	if (s === '.edit-post-visual-editor .editor-styles-wrapper') return null;
+	if (/\.onSale\b|\.bPlNowEditing\b/.test(s)) return null;
+	if (s === '.block-editor-block-list__block[data-align=full]' || s === '.wp-block[data-align=full]') return '.wp-block-ctcb-click-to-copy[data-align=full]';
+	if (UTILITY.test(s) || s === '.components-button.has-icon .dashicon') return `${INSIDE} ${s}`;
+	return s;
+};
+
+const DASHBOARD_FILES = ['admin-dashboard.css', 'admin-dashboard-rtl.css'];
+const dashboardSelector = (sel) => (/\.dangerBadge\b/.test(sel) ? null : sel.trim());
+
+const scopeCss = (css, map = scopeSelector) => {
+	const root = postcss.parse(css);
+	root.walkRules((rule) => {
+		if (rule.parent?.type === 'atrule' && /keyframes/i.test(rule.parent.name)) return;
+		const next = [...new Set(rule.selectors.map(map).filter(Boolean))];
+		if (!next.length) rule.remove();
+		else rule.selectors = next;
+	});
+	return root.toString();
+};
+
+class ScopeEditorCssPlugin {
+	apply(compiler) {
+		const { Compilation, sources } = compiler.webpack;
+		compiler.hooks.thisCompilation.tap('ScopeEditorCssPlugin', (compilation) => {
+			compilation.hooks.processAssets.tap(
+				{ name: 'ScopeEditorCssPlugin', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_INLINE },
+				(assets) => {
+					FILES.filter((name) => assets[name]).forEach((name) => {
+						const css = assets[name].source().toString();
+						const scoped = scopeCss(css);
+						if (scoped !== css) compilation.updateAsset(name, new sources.RawSource(scoped));
+					});
+					DASHBOARD_FILES.filter((name) => assets[name]).forEach((name) => {
+						const css = assets[name].source().toString();
+						const cleaned = scopeCss(css, dashboardSelector);
+						if (cleaned !== css) compilation.updateAsset(name, new sources.RawSource(cleaned));
+					});
+				}
+			);
+		});
+	}
+}
+
+module.exports = ScopeEditorCssPlugin;

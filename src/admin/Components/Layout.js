@@ -1,11 +1,10 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
-import Header from '../../../../bpl-tools/Admin/Header';
+import Header from '../../../../bpl-tools/Admin/Header/Free';
 
 const navigation = [
 	{ name: __('Welcome', 'click-to-copy'), href: '/welcome' },
-	{ name: __('Blocks', 'click-to-copy'), href: '/blocks' },
 	{ name: __('Demos', 'click-to-copy'), href: '/demos' },
 	{ name: __('Pricing', 'click-to-copy'), href: '/pricing' },
 	{ name: __('Feature Comparison', 'click-to-copy'), href: '/feature-comparison' },
