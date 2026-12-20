@@ -73,27 +73,10 @@ const Genarel = ({ attributes, setAttributes }) => {
             updateObject("elements", "text", val);
           }}
         />
-        <AdvertiseCard planLink="/wp-admin/admin.php?page=click-to-copy-dashboard#/pricing"/>
-
       </PanelBody>
-      
 
-      <PanelBody
-        className="bPlPanelBody"
-        title={__("Select a Themes", "click-to-copy")}
-        initialOpen={false}
-      >
-        {/* <SelectControl
-          label={__("Select Form", "click-to-copy")}
-          labelPosition="side"
-          value={forms}
-          options={options?.forms}
-          onChange={(val) => { setAttributes({ forms: val, ...checkForm(val) })}}
-        /> */}
-        <AdvertiseCard planLink="/wp-admin/admin.php?page=click-to-copy-dashboard#/pricing"/>
-
-      </PanelBody>
-        <AdvertiseCard planLink="/wp-admin/admin.php?page=click-to-copy-dashboard#/pricing"/>
+      {/* Pricing page URL printed by PHP (click-to-copy-block.php): the dashboard for admins, else bplugins.com. */}
+      <AdvertiseCard planLink={window.ctcbEditor?.pricingUrl || "https://bplugins.com/products/click-to-copy/pricing/"} />
 
     </>
   );

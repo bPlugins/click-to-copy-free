@@ -1,222 +1,183 @@
 <?php
-
 /**
  * Plugin Name:       Click to Copy
+ * Plugin URI:        https://wordpress.org/plugins/click-to-copy/
  * Description:       The Click To Copy Block plugin offers a seamless Gutenberg block for one-click content copying.
- * Version:           2.0.7
+ * Version:           2.0.8
+ * Requires at least: 6.5
+ * Requires PHP:      7.4
  * Author:            bPlugins
- * Author URI:        http://bplugins.com
- * License:           GPLv3
+ * Author URI:        https://bplugins.com
+ * License:           GPLv3 or later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.txt
- * Plugin URI: https://wordpress.org/plugins/click-to-copy/
  * Text Domain:       click-to-copy
- * @fs_free_only      /vendor/freemius-lite
  */
-if (!defined('ABSPATH')) {
-    exit;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-if (function_exists('ctc_fs')) {
-    ctc_fs()->set_basename( true, __FILE__ );
-} else {
+/*
+ * Whether Click to Copy Pro is active on this site (single site or network-wide).
+ * Pro replaces this free plugin and registers the same block, post type and shortcode, so while it is
+ * active the free code does not load at all. Pro loads first (its folder name sorts first) and defines
+ * ctc_fs() and CTC_PLUGIN_VERSION; the folder check also covers a network-active free plugin, which
+ * loads before a site-active Pro. A closure, so no global function is declared just for this check.
+ */
+$ctcb_pro_active = ( static function () {
+	if ( function_exists( 'ctc_fs' ) || defined( 'CTC_PLUGIN_VERSION' ) ) {
+		return true;
+	}
 
-    // Defined Constant
-    define('CTC_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === sanitize_text_field($_SERVER['HTTP_HOST']) ? time() : '2.0.7');
-    define('CTC_DIR_URL', plugin_dir_url(__FILE__));
-    define('CTC_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
-    define('CTC_DIR_PATH', plugin_dir_path(__FILE__));
-    define('CTC_HAS_FREE', 'click-to-copy/click-to-copy-block.php' === plugin_basename(__FILE__));
+	$active = (array) get_option( 'active_plugins', [] );
 
-    // Freemius Code
-    if (!function_exists('ctc_fs')) {
-        // Create a helper function for easy SDK access.
-        function ctc_fs() {
-            global $ctc_fs;
+	if ( is_multisite() ) {
+		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
+	}
 
-            if (! isset($ctc_fs)) {
-                
-                $bSDKInitPath = dirname(__FILE__) . '/vendor/freemius-lite/start.php';
+	foreach ( $active as $plugin ) {
+		if ( is_string( $plugin ) && 0 === strpos( $plugin, 'click-to-copy-pro/' ) ) {
+			return true;
+		}
+	}
 
+	return false;
+} )();
 
-              
-                    require_once $bSDKInitPath;
-                
+if ( ! $ctcb_pro_active && ! defined( 'CTCB_VERSION' ) ) {
+	define( 'CTCB_VERSION', '2.0.8' );
+	define( 'CTCB_FILE', __FILE__ );
+	define( 'CTCB_DIR_URL', plugin_dir_url( __FILE__ ) );
+	define( 'CTCB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-                $bptbConfig = [
-                    'id'                  => '20412',
-                    'slug'                => 'click-to-copy',
-                    'premium_slug'        => 'click-to-copy-pro',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_06363f5cbf7f2bdba1337af3d5f8d',
-                    'is_premium'          => false,
-                    'premium_suffix'      => 'Pro',
-                    'has_premium_version' => true,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => true,
-                    'trial'               => [
-                        'days'               => 7,
-                        'is_require_payment' => false,
-                    ],
-                     'menu' =>  array(
-                        'slug'           => 'click-to-copy-dashboard',
-                        'first-path'     => 'admin.php?page=click-to-copy-dashboard#/welcome',
-                        'support'        => false,
-                        'parent'         => array(
-                            'slug' => 'admin.php',
-                        ),
-                    ),
-                ];
+	require_once CTCB_DIR_PATH . 'inc/class-ctcb-settings.php';
+	require_once CTCB_DIR_PATH . 'inc/AdminMenu.php';
+	require_once CTCB_DIR_PATH . 'inc/ShortCode.php';
 
+	/**
+	 * Registers the block and its translations, and handles the dashboard's "Start Now" link.
+	 */
+	class CTCB_Plugin {
 
-                $ctc_fs = fs_lite_dynamic_init($bptbConfig);
-            }
+		/**
+		 * Hooks.
+		 */
+		public function __construct() {
+			add_action( 'init', [ $this, 'on_init' ] );
+			add_filter( 'default_title', [ $this, 'default_title' ], 10, 2 );
+			add_filter( 'default_content', [ $this, 'default_content' ], 10, 2 );
+		}
 
-            return $ctc_fs;
-        }
+		/**
+		 * Registers the block and passes the settings its scripts need.
+		 *
+		 * @return void
+		 */
+		public function on_init() {
+			// Bundled translations (languages/), used before WordPress.org language packs exist for a locale.
+			load_plugin_textdomain( 'click-to-copy', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
 
-        // Init Freemius.
-        ctc_fs();
-        // Signal that SDK was initiated.
-        do_action('ctc_fs_loaded');
-    }
+			register_block_type( __DIR__ . '/build' );
 
-    // Main Plugin Logic...
-  
+			wp_set_script_translations( 'ctcb-click-to-copy-editor-script', 'click-to-copy', CTCB_DIR_PATH . 'languages' );
+			wp_set_script_translations( 'ctcb-click-to-copy-view-script', 'click-to-copy', CTCB_DIR_PATH . 'languages' );
 
+			$can_manage   = current_user_can( 'manage_options' );
+			$google_fonts = CTCB_Settings::google_fonts();
 
-        require_once CTC_DIR_PATH . '/inc/AdminMenu.php';
-        require_once CTC_DIR_PATH . '/inc/ShortCode.php';
-        require_once CTC_DIR_PATH . 'inc/class-ctc-promo-banner.php';
-        require_once CTC_DIR_PATH . 'includes/admin/Deal.php';
+			// "Load Google Fonts" setting, read by src/utils/googleFonts.js before any block CSS is printed.
+			wp_add_inline_script(
+				'ctcb-click-to-copy-view-script',
+				'window.ctcbGoogleFonts = ' . wp_json_encode( [ 'enabled' => $google_fonts ] ) . ';',
+				'before'
+			);
 
-    
+			wp_add_inline_script(
+				'ctcb-click-to-copy-editor-script',
+				'window.ctcbGoogleFonts = ' . wp_json_encode(
+					[
+						'enabled'     => $google_fonts,
+						'settingsUrl' => $can_manage ? admin_url( 'admin.php?page=click-to-copy-dashboard#/settings' ) : '',
+					]
+				) . ';' .
+				'window.ctcbEditor = ' . wp_json_encode(
+					[
+						'pricingUrl' => $can_manage ? admin_url( 'admin.php?page=click-to-copy-dashboard#/pricing' ) : 'https://bplugins.com/products/click-to-copy/pricing/',
+					]
+				) . ';',
+				'before'
+			);
+		}
 
-
-
-
-    if(!class_exists("CTCBClickToCopy")) {
-        class CTCBClickToCopy {
-
-            public function __construct() {
-                add_action('init', [$this, 'onInit']);
-                add_action('admin_init', [$this, 'registerSettings']);
-                add_action('rest_api_init', [$this, 'registerSettings']);
-                add_action( 'wp_ajax_ctcSaveUninstallOption', [$this, 'ctcSaveUninstallOption'] );
-                add_filter( 'default_title', [$this, 'defaultTitle'], 10, 2 );
-			  add_filter( 'default_content', [$this, 'defaultContent'], 10, 2 );
-                
-            }
-
-            // Initialize Gutenberg block & translations
-            public function onInit() {
-                load_plugin_textdomain( 'click-to-copy', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-
-                register_block_type(__DIR__ . '/build');
-
-                wp_set_script_translations(
-                    'ctcb-click-to-copy-editor-script',
-                    'click-to-copy',
-                    plugin_dir_path(__FILE__) . 'languages'
-                );
-
-                wp_set_script_translations(
-                    'ctcb-click-to-copy-view-script',
-                    'click-to-copy',
-                    plugin_dir_path(__FILE__) . 'languages'
-                );
-            }
-
-         
-         
-            // Register plugin settings
-            public function registerSettings() {
-                register_setting('bpctcUtils', 'bpctcUtils', [
-                    'show_in_rest'      => [
-                        'name'   => 'bpctcUtils',
-                        'schema' => ['type' => 'string']
-                    ],
-                    'type'              => 'string',
-                    'default'           => wp_json_encode(['nonce' => wp_create_nonce('wp_ajax')]),
-                    'sanitize_callback' => 'sanitize_text_field'
-                ]);
-            }
-             function defaultTitle( $title, $post ) {
-			if ( 'page' === $post->post_type && isset( $_GET['title'] ) ) {
-				return sanitize_text_field( wp_unslash( $_GET['title'] ) );
+		/**
+		 * Whether the current request is the dashboard's "Start Now" link (new page with the block).
+		 *
+		 * @return bool
+		 */
+		private function is_start_now_request() {
+			if ( ! isset( $_GET['ctcb_start'], $_GET['nonce'] ) ) {
+				return false;
 			}
+
+			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['nonce'] ) ), 'ctcCreatePage' ) ) {
+				return false;
+			}
+
+			return current_user_can( 'edit_pages' );
+		}
+
+		/**
+		 * Title of the page created by "Start Now".
+		 *
+		 * @param string  $title Default title.
+		 * @param WP_Post $post  New post.
+		 * @return string
+		 */
+		public function default_title( $title, $post ) {
+			if ( isset( $post->post_type ) && 'page' === $post->post_type && $this->is_start_now_request() ) {
+				return __( 'Click To Copy', 'click-to-copy' );
+			}
+
 			return $title;
 		}
 
-		function defaultContent( $content, $post ) {
-			if ( 'page' === $post->post_type && isset( $_GET['content'] ) ) {
-				return wp_unslash( $_GET['content'] );
+		/**
+		 * Content of the page created by "Start Now": one Click to Copy block.
+		 *
+		 * @param string  $content Default content.
+		 * @param WP_Post $post    New post.
+		 * @return string
+		 */
+		public function default_content( $content, $post ) {
+			if ( isset( $post->post_type ) && 'page' === $post->post_type && $this->is_start_now_request() ) {
+				return '<!-- wp:ctcb/click-to-copy /-->';
 			}
+
 			return $content;
 		}
+	}
 
-			// Persist the dashboard "delete data on uninstall" toggle.
-			// Contract matches bpl-tools/Admin/Settings: reads $_POST['nonce'] and $_POST['enabled'].
-			public function ctcSaveUninstallOption() {
-				$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
+	new CTCB_Plugin();
 
-				if ( ! wp_verify_nonce( $nonce, 'ctc_save_uninstall_option' ) ) {
-					wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'click-to-copy' ) ], 403 );
-				}
+	/**
+	 * Adds the "Upgrade to Pro" link to this plugin's row on the Plugins screen.
+	 *
+	 * @param array  $links Action links.
+	 * @param string $file  Plugin basename of the row.
+	 * @return array
+	 */
+	function ctcb_plugin_action_links( $links, $file ) {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$links['help-and-demos'] = sprintf(
+				'<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+				esc_url( 'https://bplugins.com/products/click-to-copy/pricing/?utm_source=admin&utm_medium=plugins' ),
+				esc_attr( 'color:#d63638;font-weight:bold;' ),
+				esc_html__( 'Upgrade to Pro', 'click-to-copy' )
+			);
+		}
 
-				if ( ! current_user_can( 'manage_options' ) ) {
-					wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'click-to-copy' ) ], 403 );
-				}
+		return $links;
+	}
 
-				$raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
-				$enabled     = ( 'true' === $raw_enabled || '1' === $raw_enabled );
-
-				update_option( 'ctcDeleteDataOnUninstall', $enabled );
-
-				wp_send_json_success( [
-					'enabled' => $enabled,
-					'message' => $enabled
-						? __( 'Data deletion enabled.', 'click-to-copy' )
-						: __( 'Data will be preserved on uninstall.', 'click-to-copy' ),
-				] );
-			}
-
-
-        }
-
-        new CTCBClickToCopy;
-    }
-
-    function ctcPluginActionLinks( $links, $file ) {
-        if ( plugin_basename( __FILE__ ) === $file ) {
-            if ( \CTC\Admin\Deal::isActive() ) {
-                $links['help-and-demos'] = sprintf(
-                    '<a href="%s" style="%s">%s</a>',
-                    esc_url( \CTC\Admin\Deal::url() ),
-                    'color: #dc2626; font-weight: 700;',
-                    sprintf(
-                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-                        __( 'Get Pro Now and Save %s in this BFCM!', 'click-to-copy' ),
-                        \CTC\Admin\Deal::offText()
-                    )
-                );
-            } else {
-                $goProLink = 'https://bplugins.com/products/click-to-copy/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-
-                $links['help-and-demos'] = sprintf(
-                    '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-                    esc_url( $goProLink ),
-                    'color:#d63638;font-weight:bold;',
-                    __( 'Upgrade to Pro', 'click-to-copy' )
-                );
-            }
-        }
-
-        return $links;
-    }
-
-    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'ctcPluginActionLinks', 10, 2 );
-
-    
+	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'ctcb_plugin_action_links', 10, 2 );
 }
-
-

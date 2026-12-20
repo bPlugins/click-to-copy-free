@@ -9,4 +9,12 @@
 	--bpl-dashboard-content-color-rgb: 27, 46, 75;
 }
 
+// Lato and Roboto bundled with the plugin; the Google Fonts @import of bpl-tools is removed at build
+// time (tools/strip-google-fonts-loader.js).
+@import './fonts.scss';
 @import '../../../bpl-tools/Admin/style.scss';
+// Settings page ("Load Google Fonts"): the switch is not a destructive option, so it uses the
+// dashboard colour when on instead of the red of bpl-tools' "Danger Zone" switch.
+.bPlDashboardSettings.ctcbSettings .settingsToggle input:checked + .toggleSlider {
+	background: var(--bpl-dashboard-primary-color);
+}

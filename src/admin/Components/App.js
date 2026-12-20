@@ -2,10 +2,12 @@
 
 		import Welcome from '../../../../bpl-tools/Admin/Welcome';
 		import Demos from '../../../../bpl-tools/Admin/Demos';
-		import Pricing from '../../../../bpl-tools/Admin/Pricing';
-		import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
-		import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
-		import Settings from '../../../../bpl-tools/Admin/Settings';
+		// The Base components take the product data as a prop: the bundled copy (utils/product-20412.json)
+		// is used, so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
+		import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
+		import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
+		import product from '../utils/product-20412.json';
+		import GoogleFontsSetting from './GoogleFontsSetting';
 	import Blocks from '../../../../bpl-tools/Admin/Blocks';
 
 
@@ -34,14 +36,12 @@ import blocks from '../utils/blocks';
 
 						<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-					<Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />
+					<Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />
 
-						<Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
+						<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />
 
 
-						<Route path='our-plugins' element={<OurPlugins {...props} />} />
-
-						<Route path='settings' element={<Settings {...props} ajaxAction='ctcSaveUninstallOption' />} />
+						<Route path='settings' element={<GoogleFontsSetting {...props} />} />
 
 						<Route path='*' element={<Navigate to='/welcome' replace />} />
 					</Route>

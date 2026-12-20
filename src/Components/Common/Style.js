@@ -1,8 +1,18 @@
 		import { __ } from '@wordpress/i18n';
 
 		import { getBorderCSS, getTypoCSS, getColorsCSS} from '../../../../bpl-tools/utils/getCSS';
+		import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
 
-		import { defaulStyle, getBoxValue } from '../../utils/functions';
+		import { getBoxValue } from '../../utils/functions';
+
+		// Saved values printed straight into the CSS are cleaned first, so a value can't close the rule
+		// or load anything (`;`, `{}`, `<>`, comments, url(), @import are removed). Normal colours and
+		// sizes come out unchanged. Values that aren't strings or numbers print as before.
+		const css = value => ('string' === typeof value || 'number' === typeof value) ? sanitizeCSSValue(value) : value;
+
+		// "Arial, sans-serif" (the theme default) is not a Google font: Google answers its request with an
+		// error, so no request is made for it.
+		const fontLink = typo => 'Arial, sans-serif' === typo?.fontFamily ? '' : getTypoCSS('', typo)?.googleFontLink;
 
 
 		const Style = ({ attributes, EleId }) => {
@@ -22,10 +32,10 @@
 			return <style dangerouslySetInnerHTML={{
 				__html: `
 				
-				${getTypoCSS('', hoverContent?.typo)?.googleFontLink} 
-				${getTypoCSS('', inputTypo)?.googleFontLink}
-				${getTypoCSS('', labelTypo)?.googleFontLink}
-				${getTypoCSS('', btnTypo)?.googleFontLink}
+				${fontLink(hoverContent?.typo)} 
+				${fontLink(inputTypo)}
+				${fontLink(labelTypo)}
+				${fontLink(btnTypo)}
 
 				${getTypoCSS(`${parentElementForm4} .hoverContent`, hoverContent?.typo)?.styles}
 				${getTypoCSS(`${parentElementForm4} .content .text`, inputTypo)?.styles}
@@ -36,7 +46,7 @@
 				
 
 				${parentElement} .inputForm .label {
-					color:${labelColor};
+					color:${css(labelColor)};
 				}
 
 				${parentElement} .copyText {
@@ -92,7 +102,7 @@
 				}
 
 				${parentElementForm3} .inputForm3 .message::after {
-					border-left: 20px solid ${btnColors?.bg};
+					border-left: 20px solid ${css(btnColors?.bg)};
 				}
 
 				${parentElementForm4} .content .text{

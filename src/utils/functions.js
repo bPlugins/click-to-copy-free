@@ -1,7 +1,15 @@
 import { produce } from "immer";
 import { __ } from "@wordpress/i18n";
+import { sanitizeCSSValue } from "../../../bpl-tools/utils/common";
+// Theme previews in the toolbar popover, bundled with the plugin.
+import previewDefault from "../images/clicktocopydefault.png";
+import previewTheme1 from "../images/clicktocopytheme1.png";
+import previewTheme2 from "../images/clicktocopytheme2.png";
+import previewTheme3 from "../images/clicktocopytheme3.png";
+import previewTheme4 from "../images/clicktocopytheme4.png";
 
-  export const getBoxValue = (object) => Object.values(object).join(" ");
+  // Each side is cleaned like other CSS values (bpl-tools sanitizeCSSValue): "10px" stays "10px".
+  export const getBoxValue = (object) => Object.values(object).map(v => ('string' === typeof v || 'number' === typeof v) ? sanitizeCSSValue(v) : v).join(" ");
 
   export const tabController = () => {
     setTimeout(() => {
@@ -683,7 +691,7 @@ import { __ } from "@wordpress/i18n";
     {
       label: __("Default", "click-to-copy"),
       value: "default",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopydefault.png",
+      img: previewDefault,
       height: "auto",
       width: "160px",
       isPro:false
@@ -691,7 +699,7 @@ import { __ } from "@wordpress/i18n";
     {
       label: __("Theme-1", "click-to-copy"),
       value: "form1",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme1.png",
+      img: previewTheme1,
       height: "auto",
       width: "160px",
       isPro:false
@@ -699,7 +707,7 @@ import { __ } from "@wordpress/i18n";
     {
       label: __("Theme-2", "click-to-copy"),
       value: "form2",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme2.png",
+      img: previewTheme2,
       height: "auto",
       width: "160px",
       isPro:false
@@ -707,7 +715,7 @@ import { __ } from "@wordpress/i18n";
     {
       label: __("Theme-3", "click-to-copy"),
       value: "form3",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme3.png",
+      img: previewTheme3,
       height: "auto",
       width: "160px",
       isPro:false
@@ -715,7 +723,7 @@ import { __ } from "@wordpress/i18n";
     {
       label: __("Theme-4", "click-to-copy"),
       value: "form4",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme4.png",
+      img: previewTheme4,
       height: "auto",
       width: "160px",
       isPro:false

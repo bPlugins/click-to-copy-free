@@ -1,54 +1,96 @@
 <?php
+/**
+ * "ShortCodes" post type (ctc) and the [ctc id=N] shortcode.
+ *
+ * The post type and shortcode names are stored in users' content and shared with Click to Copy Pro,
+ * so they keep their original "ctc" names.
+ *
+ * @package click-to-copy
+ */
 
-    if ( !defined( 'ABSPATH' ) ) { exit; }
-class CTC_Shortcode {
-    private $post_type = 'ctc';
-    	public function __construct() {
-		add_shortcode( 'ctc', [$this, 'onAddShortcode'] );
-		add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
-		add_action( 'init', [$this, 'onInit'] );
-		add_filter( 'manage_ctc_posts_columns', [$this, 'manageCTCPostsColumns'], 10 );
-		add_action( 'manage_ctc_posts_custom_column', [$this, 'manageCTCPostsCustomColumns'], 10, 2 );
-		add_action( 'use_block_editor_for_post', [$this, 'useBlockEditorForPost'], 999, 2 );
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Post type, shortcode and the shortcode column of the ShortCodes list.
+ */
+class CTCB_Shortcode {
+
+	/**
+	 * Post type name (stored data, kept).
+	 *
+	 * @var string
+	 */
+	private $post_type = 'ctc';
+
+	/**
+	 * Hooks.
+	 */
+	public function __construct() {
+		add_shortcode( 'ctc', [ $this, 'on_add_shortcode' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
+		add_action( 'init', [ $this, 'on_init' ] );
+		add_filter( 'manage_ctc_posts_columns', [ $this, 'manage_posts_columns' ], 10 );
+		add_action( 'manage_ctc_posts_custom_column', [ $this, 'manage_posts_custom_columns' ], 10, 2 );
+		add_filter( 'use_block_editor_for_post', [ $this, 'use_block_editor_for_post' ], 999, 2 );
 	}
 
-	function onInit(){
-
-
-		register_post_type( 'ctc', [
-			'labels'				=> [
-				'name'			=> __( 'ShortCodes', 'click-to-copy' ),
-				'singular_name'	=> __( 'ShortCode', 'click-to-copy' ),
-				'add_new'		=> __( 'Add New', 'click-to-copy' ),
-				'add_new_item'	=> __( 'Add New ShortCode', 'click-to-copy' ),
-				'edit_item'		=> __( 'Edit ShortCode', 'click-to-copy' ),
-				'new_item'		=> __( 'New ShortCode', 'click-to-copy' ),
-				'view_item'		=> __( 'View ShortCode', 'click-to-copy' ),
-				'search_items'	=> __( 'Search ShortCodes', 'click-to-copy' ),
-				'not_found'		=> __( 'Sorry, we couldn\'t find the ShortCode you are looking for.', 'click-to-copy' )
-			],
-			'public'				=> false,
-			'show_ui'				=> true,
-			'show_in_rest'			=> true,
-			'publicly_queryable'	=> false,
-			'show_in_menu'			=> 'click-to-copy-dashboard',
-			'exclude_from_search'	=> true,
-			'menu_position'			=> 14,
-			'has_archive'			=> false,
-			'hierarchical'			=> false,
-			'capability_type'		=> 'page',
-			'rewrite'				=> [ 'slug' => 'apb' ],
-			'supports'				=> [ 'title', 'editor' ],
-			'template' => [ [ 'ctcb/click-to-copy' ] ],
-			'template_lock'			=> 'all',
-		] );
+	/**
+	 * Registers the post type.
+	 *
+	 * @return void
+	 */
+	public function on_init() {
+		register_post_type(
+			'ctc',
+			[
+				'labels'              => [
+					'name'          => __( 'ShortCodes', 'click-to-copy' ),
+					'singular_name' => __( 'ShortCode', 'click-to-copy' ),
+					'add_new'       => __( 'Add New', 'click-to-copy' ),
+					'add_new_item'  => __( 'Add New ShortCode', 'click-to-copy' ),
+					'edit_item'     => __( 'Edit ShortCode', 'click-to-copy' ),
+					'new_item'      => __( 'New ShortCode', 'click-to-copy' ),
+					'view_item'     => __( 'View ShortCode', 'click-to-copy' ),
+					'search_items'  => __( 'Search ShortCodes', 'click-to-copy' ),
+					'not_found'     => __( 'Sorry, we couldn\'t find the ShortCode you are looking for.', 'click-to-copy' ),
+				],
+				'public'              => false,
+				'show_ui'             => true,
+				'show_in_rest'        => true,
+				'publicly_queryable'  => false,
+				'show_in_menu'        => 'click-to-copy-dashboard',
+				'exclude_from_search' => true,
+				'menu_position'       => 14,
+				'has_archive'         => false,
+				'hierarchical'        => false,
+				'capability_type'     => 'page',
+				'rewrite'             => [ 'slug' => 'apb' ],
+				'supports'            => [ 'title', 'editor' ],
+				'template'            => [ [ 'ctcb/click-to-copy' ] ],
+				'template_lock'       => 'all',
+			]
+		);
 	}
-	
-	function onAddShortcode( $atts ) {
-		$post_id = $atts['id'];
+
+	/**
+	 * [ctc id=N]: renders the Click to Copy block of ShortCode post N.
+	 *
+	 * @param array|string $atts Shortcode attributes.
+	 * @return string
+	 */
+	public function on_add_shortcode( $atts ) {
+		$atts    = shortcode_atts( [ 'id' => 0 ], $atts, 'ctc' );
+		$post_id = absint( $atts['id'] );
+
+		if ( ! $post_id ) {
+			return '';
+		}
+
 		$post = get_post( $post_id );
 
-		if ( !$post ) {
+		if ( ! $post || $this->post_type !== $post->post_type ) {
 			return '';
 		}
 
@@ -58,11 +100,11 @@ class CTC_Shortcode {
 
 		switch ( $post->post_status ) {
 			case 'publish':
-				return $this->displayContent( $post );
+				return $this->display_content( $post );
 
 			case 'private':
 				if ( current_user_can( 'read_private_posts' ) ) {
-					return $this->displayContent( $post );
+					return $this->display_content( $post );
 				}
 				return '';
 
@@ -70,7 +112,7 @@ class CTC_Shortcode {
 			case 'pending':
 			case 'future':
 				if ( current_user_can( 'edit_post', $post_id ) ) {
-					return $this->displayContent( $post );
+					return $this->display_content( $post );
 				}
 				return '';
 
@@ -79,40 +121,90 @@ class CTC_Shortcode {
 		}
 	}
 
-	function displayContent( $post ){
-		$blocks = parse_blocks( $post->post_content );
-		return render_block( $blocks[0] );
+	/**
+	 * Renders the first Click to Copy block of a ShortCode post.
+	 *
+	 * @param WP_Post $post ShortCode post.
+	 * @return string
+	 */
+	private function display_content( $post ) {
+		foreach ( parse_blocks( $post->post_content ) as $block ) {
+			if ( 'ctcb/click-to-copy' === ( $block['blockName'] ?? '' ) ) {
+				return render_block( $block );
+			}
+		}
+
+		return '';
 	}
 
-	function manageCTCPostsColumns( $defaults ) {
+	/**
+	 * Adds the ShortCode column.
+	 *
+	 * @param array $defaults Columns.
+	 * @return array
+	 */
+	public function manage_posts_columns( $defaults ) {
 		unset( $defaults['date'] );
 		$defaults['shortcode'] = esc_html__( 'ShortCode', 'click-to-copy' );
-		$defaults['date'] = esc_html__( 'Date', 'click-to-copy' );
+		$defaults['date']      = esc_html__( 'Date', 'click-to-copy' );
 		return $defaults;
 	}
 
-	function manageCTCPostsCustomColumns( $column_name, $post_ID ) {
-		if ( $column_name == 'shortcode' ) {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
-				<input value="[ctc id=' . esc_attr( $post_ID ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+	/**
+	 * Prints the ShortCode column.
+	 *
+	 * @param string $column_name Column.
+	 * @param int    $post_id     Post ID.
+	 * @return void
+	 */
+	public function manage_posts_custom_columns( $column_name, $post_id ) {
+		if ( 'shortcode' === $column_name ) {
+			$post_id = absint( $post_id );
+			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_id ) . '">
+				<input value="[ctc id=' . esc_attr( $post_id ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_id ) . '\')">
 				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'click-to-copy' ) . '</span>
 			</div>';
 		}
 	}
 
-	function useBlockEditorForPost( $use, $post ){
+	/**
+	 * ShortCode posts always use the block editor.
+	 *
+	 * @param bool    $use  Whether to use the block editor.
+	 * @param WP_Post $post Post.
+	 * @return bool
+	 */
+	public function use_block_editor_for_post( $use, $post ) {
 		if ( is_object( $post ) && isset( $post->post_type ) && $this->post_type === $post->post_type ) {
 			return true;
 		}
 		return $use;
 	}
-    	function adminEnqueueScripts( $hook ){
-		if( 'edit.php' === $hook || 'post.php' === $hook ){
-			wp_enqueue_style( 'ctc-admin-post', CTC_DIR_URL . 'build/admin-post.css', [], CTC_PLUGIN_VERSION );
-			wp_enqueue_script( 'ctc-admin-post', CTC_DIR_URL . 'build/admin-post.js', [], CTC_PLUGIN_VERSION, true );
-			wp_set_script_translations( 'ctc-admin-post', 'click-to-copy', CTC_DIR_PATH . 'languages' );
-		}
-	}
 
+	/**
+	 * Shortcode column script and styles, only on ShortCode screens.
+	 *
+	 * @param string $hook Current admin page.
+	 * @return void
+	 */
+	public function admin_enqueue_scripts( $hook ) {
+		if ( 'edit.php' !== $hook && 'post.php' !== $hook && 'post-new.php' !== $hook ) {
+			return;
+		}
+
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( ! $screen || $this->post_type !== $screen->post_type ) {
+			return;
+		}
+
+		$asset_file = CTCB_DIR_PATH . 'build/admin-post.asset.php';
+		$asset      = file_exists( $asset_file ) ? require $asset_file : [ 'dependencies' => [ 'wp-i18n' ], 'version' => CTCB_VERSION ];
+
+		wp_enqueue_style( 'ctcb-admin-post', CTCB_DIR_URL . 'build/admin-post.css', [], $asset['version'] );
+		wp_enqueue_script( 'ctcb-admin-post', CTCB_DIR_URL . 'build/admin-post.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'ctcb-admin-post', 'click-to-copy', CTCB_DIR_PATH . 'languages' );
+	}
 }
-new CTC_Shortcode();
+
+new CTCB_Shortcode();

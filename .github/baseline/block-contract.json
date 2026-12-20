@@ -1,7 +1,7 @@
 {
 	"_comment": "Locked old-user contract for ctcb/click-to-copy. CI fails if any of these change. Update ONLY with explicit owner authorization (see .claude/DEVELOPMENT-RULES.md). New attributes may be added freely.",
 	"name": "ctcb/click-to-copy",
-	"apiVersion": 2,
+	"apiVersion": 3,
 	"supports": {
 		"align": [
 			"wide",

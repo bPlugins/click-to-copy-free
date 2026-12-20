@@ -1,3 +1,5 @@
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
 window.copyBPlAdminShortcode = id => {
@@ -6,8 +8,8 @@ window.copyBPlAdminShortcode = id => {
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'click-to-copy');
+	tooltip.textContent = __('Copied Successfully!', 'click-to-copy');
 	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'click-to-copy');
+		tooltip.textContent = __('Copy To Clipboard', 'click-to-copy');
 	}, 1500);
 }

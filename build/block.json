@@ -1,6 +1,6 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "ctcb/click-to-copy",
   "title": "Click to Copy",
   "description": "The Click To Copy Block plugin offers a seamless Gutenberg block for one-click content copying",

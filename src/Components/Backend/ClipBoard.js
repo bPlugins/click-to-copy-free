@@ -42,20 +42,20 @@ const handleCopy = (e) => {
       .then(() => {
         feedback();
       })
-      .catch((err) => {
-        // console.error("Clipboard API failed, trying fallback", err);
+      .catch(() => {
         fallbackCopy();
       });
   } else {
     fallbackCopy();
   }
 
+  // The editor canvas is an iframe: copy from the document the input is in.
   function fallbackCopy() {
     try {
-      document.execCommand("copy");
+      (inputRef.current?.ownerDocument || document).execCommand("copy");
       feedback();
-    } catch (err) {
-      console.error("Fallback copy failed", err);
+    } catch {
+      // Nothing to do: the shortcode stays selected for a manual copy.
     }
   }
 };

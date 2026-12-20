@@ -1,13 +1,13 @@
 === Click To Copy – Copy Text or Code to Clipboard Instantly ===
-Contributors: bplugins, abuhayat, shihabshamim,freemius
+Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: click to copy, copy to clipboard, one click copying, copy button , Gutenberg block
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 2.0.7
+Tested up to: 7.2
+Stable tag: 2.0.8
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 The Click To Copy Block plugin offers a seamless Gutenberg block for one-click content copying.
 
@@ -27,7 +27,7 @@ The Click To Copy Block plugin is a versatile addition to your WordPress toolkit
 
 This Gutenberg block seamlessly integrates into the WordPress editor, allowing you to effortlessly add the copy functionality to your pages or posts. Whether you're sharing quotes, code snippets, or any other text-based content, the Click To Copy Block simplifies the process for your visitors.
 
-Customization options are available to tailor the appearance and behaviour of the copy button to suit your website's design and functionality requirements. Additionally, advanced features such as customizable copy text, copy protection, and analytics integration provide further flexibility and insight into user interactions.
+Customization options are available to tailor the appearance and behaviour of the copy button to suit your website's design and functionality requirements.
 
 The Click To Copy Block plugin is free to use and compatible with any standard WordPress theme. It is regularly updated to ensure compatibility with the latest WordPress versions and adheres to best practices for performance and security.
 
@@ -37,28 +37,26 @@ Enhance your WordPress site today with the Click To Copy Block plugin and empowe
 
 =  Free Features =
 
--  Fully customizable
--  Set custom color
--  Build-in templates
--  Support links
--  Typography 
--  Responsive layout
--  Easy to use
+-  Click to Copy block: one click copies the text or code
+-  5 designs: Default and 4 ready-made themes (block toolbar)
+-  Edit the label and the content right in the block
+-  Show or hide the label, the copy icon and the button text
+-  Typography, colors, padding, borders and radius
+-  Responsive font sizes
+-  ShortCodes: reuse a block anywhere with `[ctc id=N]` (page builders, widgets, PHP templates)
+-  Optional Google Fonts (off by default, see External Services)
 
 =  Pro Features =
--  Universal Shortcodes: Compatible with all page builders
--  15+ Ready-to-Use themes
--  Add 7+ new blocks.
--  Fully customizable
--  Set custom color,Background Color
--  Fully customizable margin, padding, border radius, and borders
--  Build-in templates
--  Support links
--  Typography 
--  Responsive layout
--  Easily embed click to copy anywhere using shortcodes.
--  Easy to use
--  Added 7+ New Blocks.
+
+Everything in the free version, plus:
+
+-  10+ extra ready-made themes (15+ in total)
+-  7 extra copy blocks: Terminal Install, Secret API Key, Neon Coupon, Palette Swatches, Code Block, Progress Ring, ChatGPT Prompt
+-  Custom copy icon
+-  Icon size and colour control
+-  Box shadow and hover shadow
+-  Hover colours and borders
+-  Margin controls
 
 
 ###  CLICK-TO-COPY GAME-CHANGING FEATURES ###
@@ -67,7 +65,7 @@ See the features that make Click-To-Copy the **Best Click-To-Copy for WordPress*
 
 - Copy text, links, codes, and more with just one click - Our plugin effortlessly handles various content duplication needs.
 - Customize your display with ease by showing/hiding as many elements as you want.
-- Choose from 4 layouts – Default, Form1, Form2, Form3, Form4 – to suit your preferences.
+- Choose from 5 designs – Default and Themes 1 to 4 – to suit your preferences (Pro adds 10+ more).
 - Seamlessly integrate our plugin with your WordPress setup for a smooth experience, no extensive modifications required.
 - Embrace mobile compatibility with our plugin, ensuring accessibility across all devices.
 - With ease of integration at its core, our plugin seamlessly meshes with your existing codebase, making it a top choice among developers.
@@ -111,6 +109,35 @@ This is a block plugin and can only be used in the Gutenberg Block Editor.
 = Feedback =
 - Liked that plugin? Hate it? Want a new feature? [Add a feedback](https://wordpress.org/support/plugin/click-to-copy/ 'Add feedback')
 
+
+== External Services ==
+
+The plugin connects to the following services only in the cases described here.
+
+= Google Fonts =
+Used only when an administrator turns on "Load Google Fonts" (Click To Copy > Help And Demo > Settings; off on a new site, and on automatically when updating a site whose blocks already used a Google font). Then, on the pages that show a block with a Google font chosen in its Typography and in the block editor, the visitor's browser requests that font from fonts.googleapis.com and fonts.gstatic.com, which sends the visitor's IP address, browser details and the font name to Google.
+Terms: https://developers.google.com/terms — Privacy: https://policies.google.com/privacy
+
+= Freemius checkout =
+Only when an administrator clicks a "Buy Now" or upgrade button on the plugin's Pricing page, the Freemius checkout opens in a new browser tab (checkout.freemius.com) to buy Click to Copy Pro. Nothing is sent before that click.
+Terms: https://freemius.com/terms/ — Privacy: https://freemius.com/privacy/
+
+= bPlugins demos and documentation =
+The Demos, Documentation and Pricing links of the dashboard open pages on bblockswp.com and bplugins.com in a new tab when clicked. Nothing is loaded from these sites before a click.
+Terms: https://bplugins.com/terms-of-service/ — Privacy: https://bplugins.com/privacy-policy/
+
+== Source Code & Build ==
+
+The JavaScript and CSS in the `build` folder are compiled from the human-readable source code that is included in the `src` folder of this plugin, and from the shared bPlugins component library bpl-tools.
+
+* Plugin source: https://github.com/bPlugins/click-to-copy-free/tree/2.0.8
+* bpl-tools source: https://github.com/bPlugins/bpl-tools/tree/v3.0.0
+
+To build:
+
+1. Place the two repositories side by side: `click-to-copy/` and `bpl-tools/` in the same parent folder.
+2. In `bpl-tools/`: `npm install --legacy-peer-deps`
+3. In `click-to-copy/`: `npm ci --legacy-peer-deps && npm run build`
 
 == Installation ==
 
@@ -159,17 +186,25 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 1. Preview-1
 2. Preview-2
-3. Setting
-4. Terminal Install 
-5. Secret API Key
-6. Neon Coupon 
-7. Palette Swatches 
-8. Code Block
-9. Progress Ring
-10. ChatGPT Prompt
+3. Block settings
+4. Terminal Install (Pro)
+5. Secret API Key (Pro)
+6. Neon Coupon (Pro)
+7. Palette Swatches (Pro)
+8. Code Block (Pro)
+9. Progress Ring (Pro)
+10. ChatGPT Prompt (Pro)
 
  
 == Changelog ==
+= 2.0.8 - 20 December, 2026 =
+* Update: Google Fonts load only when "Load Google Fonts" is on in Settings (on automatically for sites whose blocks already use a Google font).
+* Update: The dashboard and the editor no longer load images, prices or fonts from other servers.
+* Update: Removed the sale banner, the deal page and the Freemius opt-in.
+* Update: Block API version 3.
+* Fix: Security hardening of the block output, the [ctc] shortcode and the dashboard's Start Now link.
+* Fix: [ctc] without an id no longer shows a PHP warning.
+
 = 2.0.7 - 02 December, 2026 =
 * Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
 
@@ -180,7 +215,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Add Notice
 
 = 2.0.4 - 5 September, 2026 =
-* Added 7+ New Blocks
+* Added 7+ New Blocks (Pro)
 
 = 2.0.3 - 8 July, 2026 =
 * Added compatibility with WordPress 7.0
@@ -190,7 +225,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 *Added a modern and intuitive dashboard layout.;
 
 = 2.0.1 - 29 Sep, 2025 =
-*Added 15+ stylish themes;
+* Added 15+ stylish themes (Pro)
 
 
 = 1.0.4 - 24 June, 2025 =

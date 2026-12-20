@@ -1,9 +1,11 @@
+		import "./utils/googleFonts";
 		import { useRef, useState } from "react";
 		import { __ } from "@wordpress/i18n";
 		import Style from "./Components/Common/Style";
 		import Forms from "./Forms";
 		import { createRoot } from "react-dom/client";
 		import "./style.scss";
+		import { safeHTML } from "./utils/safeHTML";
 
 		document.addEventListener("DOMContentLoaded", () => {
 		const clickToCopyEles = document.querySelectorAll(
@@ -11,7 +13,12 @@
 		);
 
 		clickToCopyEles.forEach((clickToCopyEle) => {
-			const attributes = JSON.parse(clickToCopyEle.dataset.attributes);
+			let attributes;
+			try {
+				attributes = JSON.parse(clickToCopyEle.dataset.attributes);
+			} catch (e) {
+				return;
+			}
 
 			createRoot(clickToCopyEle).render(
 			<>
@@ -29,14 +36,14 @@
 		const divRef = useRef(null);
 
 		const labelEl = (
-			<div className="label" dangerouslySetInnerHTML={{ __html: input?.label }} />
+			<div className="label" dangerouslySetInnerHTML={{ __html: safeHTML(input?.label) }} />
 		);
 		const InputEl = (
 			<div className="text" ref={divRef}>
 			{forms === "form1" && copied ? (
 				__("Copied", "click-to-copy")
 			) : (
-				<div dangerouslySetInnerHTML={{ __html: input?.offerContent }} />
+				<div dangerouslySetInnerHTML={{ __html: safeHTML(input?.offerContent) }} />
 			)}
 			</div>
 		);

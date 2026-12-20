@@ -36,6 +36,8 @@ jobs:
         run: node .github/scripts/check-block-contract.js
       - name: src ↔ build sync, build files, version consistency
         run: node .github/scripts/check-integrity.js
+      - name: No external calls, iframes, source maps or Freemius in shipped files
+        run: node .github/scripts/check-no-external.js
 
   php-lint:
     name: PHP lint (${{ matrix.php }})
@@ -73,7 +75,7 @@ jobs:
       # Lockfile was generated with legacy peer deps (react-justified-grid peer conflict).
       - run: npm ci --ignore-scripts --legacy-peer-deps
       # Baseline: 0 errors, 3 warnings (ClipBoard.js x2, Common/Style.js x1). Do not raise this number.
-      - run: npx eslint src --max-warnings 3
+      - run: npx eslint src --max-warnings 0
 
   build:
     name: Build compiles (+ drift report vs committed build/)
@@ -149,7 +151,7 @@ jobs:
           "$(composer global config bin-dir --absolute --quiet)/phpcs" \
             --standard=.github/phpcs.xml.dist \
             --report-full --report-summary --report-width=140 --report-checkstyle="$RUNNER_TEMP/phpcs.xml" \
-            click-to-copy-block.php inc includes src/render.php
+            click-to-copy-block.php inc src/render.php
       - name: Annotate PHPCS findings
         if: always()
         run: |

@@ -1,0 +1,107 @@
+{
+	"id": "20412",
+	"public_key": "pk_06363f5cbf7f2bdba1337af3d5f8d",
+	"slug": "click-to-copy",
+	"title": "Click To Copy",
+	"money_back_period": 14,
+	"plans": [
+		{
+			"id": "33922",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "Copy the content on single click",
+					"description": null
+				},
+				{
+					"title": "5 designs: Default and 4 ready-made themes",
+					"description": null
+				},
+				{
+					"title": "Custom label & its typography",
+					"description": null
+				},
+				{
+					"title": "Colors, padding, borders & radius",
+					"description": null
+				},
+				{
+					"title": "ShortCode to use Click to Copy anywhere",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "33923",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29
+				},
+				{
+					"licenses": 3,
+					"lifetime": 79
+				},
+				{
+					"licenses": null,
+					"lifetime": 199
+				}
+			],
+			"features": [
+				{
+					"title": "Copy the content on single click",
+					"description": null
+				},
+				{
+					"title": "5 designs: Default and 4 ready-made themes",
+					"description": null
+				},
+				{
+					"title": "Custom label & its typography",
+					"description": null
+				},
+				{
+					"title": "Colors, padding, borders & radius",
+					"description": null
+				},
+				{
+					"title": "ShortCode to use Click to Copy anywhere",
+					"description": null
+				},
+				{
+					"title": "15+ ready-made themes (10+ extra)",
+					"description": null
+				},
+				{
+					"title": "7 extra copy blocks",
+					"description": null
+				},
+				{
+					"title": "Custom copy icon",
+					"description": null
+				},
+				{
+					"title": "Adjustable copy icon size and colour",
+					"description": null
+				},
+				{
+					"title": "Shadow & hover shadow styles",
+					"description": null
+				},
+				{
+					"title": "Hover colours and borders",
+					"description": null
+				},
+				{
+					"title": "Margin controls",
+					"description": null
+				}
+			]
+		}
+	]
+}
