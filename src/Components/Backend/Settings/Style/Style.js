@@ -15,6 +15,16 @@ import { produce } from "immer";
 import options from "../../../../utils/options";
 import { __ } from "@wordpress/i18n";
 import { BorderControl } from "../../../../../../bpl-tools/Components/Deprecated";
+import { sanitizeCSSValue } from "../../../../../../bpl-tools/utils/common";
+
+// The colour controls print the saved colours into an inline "background" style (core ColorIndicator).
+// Show them a cleaned copy, made with the same sanitizer the block's front-end CSS uses (WordPress.org SEC-4):
+// colours and gradients pass unchanged; url(), image(), expression() … come back empty, as on the front end.
+// The saved attribute is not touched; it changes only when the user edits that control.
+const shownColors = (colors) =>
+  colors && "object" === typeof colors
+    ? Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, "string" === typeof v ? sanitizeCSSValue(v) : v]))
+    : colors;
 
 
 
@@ -85,7 +95,7 @@ const Style = ({ setAttributes, attributes}) => {
             <ColorsControl
               className="mb20"
               label={__("Colors", "click-to-copy")}
-              value={inputColors}
+              value={shownColors(inputColors)}
               onChange={(val) => {
                 setAttributes({ inputColors: val });
               }}
@@ -140,7 +150,7 @@ const Style = ({ setAttributes, attributes}) => {
               <ColorsControl
                 className="mb20"
                 label={__("Colors", "click-to-copy")}
-                value={btnColors}
+                value={shownColors(btnColors)}
                 onChange={(val) => {
                   setAttributes({
                     btnColors: val,
@@ -194,7 +204,7 @@ const Style = ({ setAttributes, attributes}) => {
               <ColorsControl
                 className="mb20"
                 label={__("Colors", "click-to-copy")}
-                value={hoverContent?.colors}
+                value={shownColors(hoverContent?.colors)}
                 onChange={(val) => {
                   setAttributes({
                     hoverContent: { ...hoverContent, colors: val },
