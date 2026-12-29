@@ -27,7 +27,16 @@ const isSafeURL = ( value ) => {
 	return SAFE_URL.test( url );
 };
 
-const isSafeStyle = ( value ) => ! /url\s*\(|expression\s*\(|@import|javascript:|behavior\s*:|-moz-binding/i.test( value );
+// CSS escapes ("u\72l(") are resolved first, as the browser does, so they can't hide a url().
+const unescapeCSS = ( value ) => value.replace( /\\(?:([0-9a-f]{1,6})\s?|([^]))/gi, ( match, hex, char ) => {
+	if ( ! hex ) {
+		return char;
+	}
+	const code = parseInt( hex, 16 );
+	return code > 0 && code <= 0x10FFFF ? String.fromCodePoint( code ) : '';
+} );
+
+const isSafeStyle = ( value ) => ! /(?:url|image|image-set|cross-fade|expression)\s*\(|@import|javascript:|behavior\s*:|-moz-binding/i.test( unescapeCSS( value ) );
 
 const cleanNode = ( node ) => {
 	[ ...node.childNodes ].forEach( ( child ) => {
@@ -62,8 +71,10 @@ const cleanNode = ( node ) => {
 };
 
 export const safeHTML = ( html ) => {
+	// Labels and contents are always strings. Anything else (an array typed by hand in the block's code)
+	// would be turned into live HTML by innerHTML without being cleaned.
 	if ( 'string' !== typeof html || '' === html ) {
-		return html;
+		return '';
 	}
 
 	if ( 'undefined' === typeof DOMParser ) {
