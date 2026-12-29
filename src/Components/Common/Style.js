@@ -1,14 +1,12 @@
 		import { __ } from '@wordpress/i18n';
 
 		import { getBorderCSS, getTypoCSS, getColorsCSS} from '../../../../bpl-tools/utils/getCSS';
-		import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
 
-		import { getBoxValue } from '../../utils/functions';
+		import { cssValue as css, getBoxValue } from '../../utils/functions';
 
 		// Saved values printed straight into the CSS are cleaned first, so a value can't close the rule
 		// or load anything (`;`, `{}`, `<>`, comments, url(), @import are removed). Normal colours and
-		// sizes come out unchanged. Values that aren't strings or numbers (never saved by the editor) print nothing.
-		const css = sanitizeCSSValue;
+		// sizes come out unchanged (cssValue in utils/functions.js).
 
 		// "Arial, sans-serif" (the theme default) is not a Google font: Google answers its request with an
 		// error, so no request is made for it.

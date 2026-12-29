@@ -8,9 +8,13 @@ import previewTheme2 from "../images/clicktocopytheme2.png";
 import previewTheme3 from "../images/clicktocopytheme3.png";
 import previewTheme4 from "../images/clicktocopytheme4.png";
 
-  // Each side is cleaned like other CSS values (bpl-tools sanitizeCSSValue): "10px" stays "10px";
-    // anything that isn't a string or a number prints nothing.
-  export const getBoxValue = (object) => Object.values(object).map(sanitizeCSSValue).join(" ");
+  // A saved value printed straight into the CSS. Strings and numbers are cleaned (bpl-tools sanitizeCSSValue).
+  // Anything else, also a missing value, prints the word "undefined": the browser then ignores that whole
+  // declaration, as it always did. An empty value would make "border-left: 20px solid" valid instead.
+  export const cssValue = (value) => ('string' === typeof value || 'number' === typeof value) ? sanitizeCSSValue(value) : 'undefined';
+
+  // Each side is cleaned like other CSS values: "10px" stays "10px"; a missing side prints nothing.
+  export const getBoxValue = (object) => Object.values(object).map(v => (undefined === v || null === v) ? '' : cssValue(v)).join(" ");
 
   export const tabController = () => {
     setTimeout(() => {
