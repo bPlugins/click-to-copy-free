@@ -99,7 +99,7 @@ See the features that make Click-To-Copy the **Best Click-To-Copy for WordPress*
 ✔ All WordPress Websites
 
 = How to use =
-This is a block plugin and can only be used in the Gutenberg Block Editor.
+This is a block plugin: you create and edit it in the Gutenberg Block Editor. A saved ShortCode (Click To Copy > ShortCodes) can be shown anywhere shortcodes work.
 
 - Go to the page/posts where you want to embed the click to copy.
 - Search click to copy by clicking on the + button on the Gutenberg block editor. 
