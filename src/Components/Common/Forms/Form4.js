@@ -5,12 +5,12 @@ const Form4 = ({ attributes, handleCopy, InputEl, copied }) => {
     const { elements } = attributes;
     const { text } = elements;
 
-    return text && <div className='form4'>
-        <div className='formMainArea'>
-            <div className='content' onClick={e => { e.preventDefault(); handleCopy(); }}>
+    return text && <div className='form4 ctcbForm4'>
+        <div className='formMainArea ctcbFormMainArea'>
+            <div className='content ctcbContent' onClick={e => { e.preventDefault(); handleCopy(); }}>
                 <Email attributes={attributes} InputEl={InputEl} />
             </div>
-            <div className='hoverContent'>
+            <div className='hoverContent ctcbHoverContent'>
                 {copied ? __("Copied", "click-to-copy") : __("Click to copy", "click-to-copy")}
             </div>
         </div>

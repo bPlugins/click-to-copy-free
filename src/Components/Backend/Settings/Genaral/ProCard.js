@@ -9,7 +9,7 @@ import '../../../../../../bpl-tools/ProControls/AdvertiseCard/style.scss';
  * (free branch), without its unused premium branch and with neutral wording (WordPress.org guideline 5).
  */
 const ProCard = ({ planLink }) => <div className='bPlAdvertiseCard  getPro'>
-	<div className='badge'>{__('Recommended', 'click-to-copy')}</div>
+	<div className='badge ctcbProBadge'>{__('Recommended', 'click-to-copy')}</div>
 
 	<h4>{__('Go for Pro Plan', 'click-to-copy')}</h4>
 	<p>{__('Get more with Click to Copy Pro: extra themes and blocks.', 'click-to-copy')}</p>

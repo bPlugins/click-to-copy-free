@@ -25,7 +25,7 @@ const Forms = ({ attributes, labelEl, InputEl, setCopied, copied, divRef }) => {
 		copied,
 	}
 
-	return <div className={`ctcClickToCopy form ${forms}`}>
+	return <div className={`ctcClickToCopy form ${forms} ctcbForm ctcbForm-${forms}`}>
 
 		{'default' === forms && <Default {...globalFormsProps} />}
 		{'form1' === forms && <Form1 {...globalFormsProps} />}

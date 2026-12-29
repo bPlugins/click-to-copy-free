@@ -6,15 +6,15 @@ const Button = ({ attributes, handleCopy }) => {
     const { btnIcon, elements } = attributes;
     const { color, size } = btnIcon;
 
-    return <button className='subBtn' onClick={e => { e.preventDefault(); handleCopy(); }} >
+    return <button className='subBtn ctcbSubBtn' onClick={e => { e.preventDefault(); handleCopy(); }} >
         {elements?.icon && <>
-            <div className="icon">
+            <div className="icon ctcbIcon">
                 {icons.iconCopy(color, size)}
             </div>
         </>}
         {
             elements?.text && <>
-                <div className="btnText">
+                <div className="btnText ctcbBtnText">
                     {__('Copy', 'click-to-copy')}
                 </div>
             </>

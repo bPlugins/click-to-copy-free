@@ -36,10 +36,10 @@
 		const divRef = useRef(null);
 
 		const labelEl = (
-			<div className="label" dangerouslySetInnerHTML={{ __html: safeHTML(input?.label) }} />
+			<div className="label ctcbLabel" dangerouslySetInnerHTML={{ __html: safeHTML(input?.label) }} />
 		);
 		const InputEl = (
-			<div className="text" ref={divRef}>
+			<div className="text ctcbText" ref={divRef}>
 			{forms === "form1" && copied ? (
 				__("Copied", "click-to-copy")
 			) : (
