@@ -7,8 +7,8 @@
 
 		// Saved values printed straight into the CSS are cleaned first, so a value can't close the rule
 		// or load anything (`;`, `{}`, `<>`, comments, url(), @import are removed). Normal colours and
-		// sizes come out unchanged. Values that aren't strings or numbers print as before.
-		const css = value => ('string' === typeof value || 'number' === typeof value) ? sanitizeCSSValue(value) : value;
+		// sizes come out unchanged. Values that aren't strings or numbers (never saved by the editor) print nothing.
+		const css = sanitizeCSSValue;
 
 		// "Arial, sans-serif" (the theme default) is not a Google font: Google answers its request with an
 		// error, so no request is made for it.
@@ -19,7 +19,9 @@
 
 			const { labelColor, labelTypo, inputTypo, inputColors, inputPadding, inputBorder, btnTypo, btnColors, btnBorder, btnPadding, hoverContent} = attributes;
 
-			const mainEle = `#${EleId}`;
+			// Escaped: view.js also mounts a wrapper typed in a Custom HTML block, whose id can hold any text.
+			// The ids of render.php and the editor come out unchanged.
+			const mainEle = `#${CSS.escape(EleId)}`;
 			const parentElement = `${mainEle} .form`;
 			const parentElemenDefault = `${mainEle} .default`;
 			const parentElementForm3 = `${mainEle} .form3`;

@@ -8,8 +8,9 @@ import previewTheme2 from "../images/clicktocopytheme2.png";
 import previewTheme3 from "../images/clicktocopytheme3.png";
 import previewTheme4 from "../images/clicktocopytheme4.png";
 
-  // Each side is cleaned like other CSS values (bpl-tools sanitizeCSSValue): "10px" stays "10px".
-  export const getBoxValue = (object) => Object.values(object).map(v => ('string' === typeof v || 'number' === typeof v) ? sanitizeCSSValue(v) : v).join(" ");
+  // Each side is cleaned like other CSS values (bpl-tools sanitizeCSSValue): "10px" stays "10px";
+    // anything that isn't a string or a number prints nothing.
+  export const getBoxValue = (object) => Object.values(object).map(sanitizeCSSValue).join(" ");
 
   export const tabController = () => {
     setTimeout(() => {
