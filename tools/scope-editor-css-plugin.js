@@ -26,6 +26,13 @@
  *   pricing licence switcher and loaders, .bPlDashboardButtons/Container/DemosGallery.
  *   .fcPlanPro stays: FeatureCompare builds it as `fcPlan${name}` for the "pro" plan.
  *
+ * - Rules for WordPress controls that no panel of this block uses are dropped from index.css: date picker,
+ *   checkbox, radio, toggle group, notice and token field. The range slider rules stay: the colour picker
+ *   shows sliders.
+ *
+ * - admin-dashboard.css: the global names of bpl-tools (--bpl-dashboard-* variables, bPl... / bpl... keyframes)
+ *   get this plugin's prefix, and the keyframes no rule uses are dropped (WordPress.org STD-7, LIB-4).
+ *
  * Runs after minification.
  */
 const postcss = require('postcss');
@@ -34,7 +41,7 @@ const FILES = ['index.css', 'index-rtl.css'];
 const INSIDE = ':where(.bPlTabPanel,.bPlDropdownPopover)';
 const UTILITY = /^\.(gap|mt|mb|ml|mr)\d+$/;
 
-const UNUSED_EDITOR = /\.(CalendarDay\w*|DayPickerNavigation\w*|help|helpItem|helpTooltip|rateUs|bPlAutoTab|bPlToolbar|bPlColorPopover|bPlCustomPopover\w*|flex[1-6]|bplItemTitle|addItem|itemAction|duplicateItem|removeItem|gap(0|3|5|10|15|20|35)|m[tb](0|3|15|30|35)|m[lr](0|3|5|10|15|20|30|35))(?![\w-])/;
+const UNUSED_EDITOR = /\.(CalendarDay\w*|DayPickerNavigation\w*|help|helpItem|helpTooltip|rateUs|bPlAutoTab|bPlToolbar|bPlColorPopover|bPlCustomPopover\w*|flex[1-6]|bplItemTitle|addItem|itemAction|duplicateItem|removeItem|gap(0|3|5|10|15|20|35)|m[tb](0|3|15|30|35)|m[lr](0|3|5|10|15|20|30|35))(?![\w-])|\.components-(datetime|checkbox-control|radio-control|toggle-group-control|notice|form-token-field)/;
 const UNUSED_DASHBOARD = /\.(dangerBadge|bPlVideoModal\w*|closeModal|settingsStatus\w*|dangerZone|isArmed|settingsCardBody|cleanup\w*|settingsWarn|settingsConfirmModal|confirm\w*|pricingLicense\w*|pricingMultiPlanFeatures|pricingFeatureCheck|pricingLoadingSpinner|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|fcSpinner|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|actions)(?![\w-])/;
 
 const scopeSelector = (sel) => {
@@ -62,6 +69,23 @@ const scopeCss = (css, map = scopeSelector) => {
 	return root.toString();
 };
 
+// Dashboard variables and animations under the plugin's own prefix; unused animations dropped.
+const prefixGlobals = (css) => {
+	const root = postcss.parse(css.replace(/--bpl-dashboard-/g, '--ctcb-dashboard-'));
+	const names = [];
+	root.walkAtRules(/keyframes$/i, (rule) => {
+		const name = rule.params;
+		const isUsed = (decl) => new RegExp(`(^|[\\s,])${name}($|[\\s,])`).test(decl.value);
+		let used = false;
+		root.walkDecls(/^(-webkit-)?animation(-name)?$/i, (decl) => {
+			used = used || isUsed(decl);
+		});
+		if (!used) rule.remove();
+		else names.push(name);
+	});
+	return names.reduce((out, name) => out.replace(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, 'g'), `ctcb${name.replace(/^bpl/i, '')}`), root.toString());
+};
+
 class ScopeEditorCssPlugin {
 	apply(compiler) {
 		const { Compilation, sources } = compiler.webpack;
@@ -76,7 +100,7 @@ class ScopeEditorCssPlugin {
 					});
 					DASHBOARD_FILES.filter((name) => assets[name]).forEach((name) => {
 						const css = assets[name].source().toString();
-						const cleaned = scopeCss(css, dashboardSelector);
+						const cleaned = prefixGlobals(scopeCss(css, dashboardSelector));
 						if (cleaned !== css) compilation.updateAsset(name, new sources.RawSource(cleaned));
 					});
 				}
