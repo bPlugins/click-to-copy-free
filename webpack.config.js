@@ -1,4 +1,5 @@
 const path = require('path');
+const { NormalModuleReplacementPlugin } = require('webpack');
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
@@ -54,6 +55,12 @@ module.exports = {
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
+		// Dashboard upgrade links without padlock or crown: see tools/dashboard-icons.js.
+		new NormalModuleReplacementPlugin(/(^|\/)utils\/icons$/, (resource) => {
+			if (/[\\/]bpl-tools[\\/]Admin[\\/]/.test(resource.contextInfo.issuer)) {
+				resource.request = path.resolve(__dirname, 'tools/dashboard-icons.js');
+			}
+		}),
 		// ABSPATH guard in every generated *.asset.php.
 		new AssetPhpGuardPlugin(),
 		// bpl-tools' global editor rules scoped to this block; unused rules dropped. See tools/scope-editor-css-plugin.js.
