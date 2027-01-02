@@ -50,6 +50,13 @@ module.exports = {
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/add-text-domain-loader.js')],
 			},
+			// Side names of the padding control: see tools/box-control-labels-loader.js.
+			{
+				test: /[\\/]BoxControl[\\/]BoxControl\.js$/,
+				include: path.resolve(__dirname, '../bpl-tools'),
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/box-control-labels-loader.js')],
+			},
 		],
 	},
 	plugins: [

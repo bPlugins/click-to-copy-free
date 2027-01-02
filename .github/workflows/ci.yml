@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       bpl_tools_ref:
-        description: 'bpl-tools branch/tag/SHA to build against (empty = its default branch)'
+        description: 'bpl-tools branch/tag/SHA to build against (empty = v3.0.0, the version the readme names)'
         required: false
         default: ''
 
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: bPlugins/bpl-tools
-          ref: ${{ github.event.inputs.bpl_tools_ref }}
+          ref: ${{ github.event.inputs.bpl_tools_ref || 'v3.0.0' }}
           path: bpl-tools
       - uses: actions/setup-node@v5
         with:

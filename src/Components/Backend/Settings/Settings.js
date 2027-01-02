@@ -72,7 +72,8 @@
             options={toolTipPresets}
 
             value={forms}
-            onChange={(val) => {setAttributes({ forms: val, ...checkForm(val) }) }}
+            // The chosen theme again: nothing to change, so the block keeps its colours and typography.
+            onChange={(val) => { val !== forms && setAttributes({ forms: val, ...checkForm(val) }) }}
           />
         </BlockControls>
 

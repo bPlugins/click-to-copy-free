@@ -59,6 +59,7 @@ class CTCB_Shortcode {
 				'public'              => false,
 				'show_ui'             => true,
 				'show_in_rest'        => true,
+				'rest_controller_class' => 'CTCB_REST_Controller',
 				'publicly_queryable'  => false,
 				'show_in_menu'        => 'click-to-copy-dashboard',
 				'exclude_from_search' => true,

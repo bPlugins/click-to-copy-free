@@ -1,12 +1,11 @@
-
-
+import { sanitizeCSSValue } from "../../../bpl-tools/utils/common";
 
 // The saved icon colour and size go into SVG attributes, so they are checked first (WordPress.org SEC-4).
-// Plain colours (hex, rgb/rgba, hsl/hsla, var(--…), named) pass unchanged; anything else, such as url(…),
-// is left out (no stroke attribute): browsers already ignore an invalid stroke, so old blocks look the same. Sizes must be a number (optionally with a CSS unit). The saved
+// Colours are cleaned like the block's other colours (bpl-tools sanitizeCSSValue), so every colour of a theme
+// palette works: hex, rgb(), hsl(), oklch(), color-mix(), light-dark(), var() with a fallback, names. An unsafe
+// value, such as url(…), is left out (no stroke attribute), as before, so old blocks look the same. Sizes must be a number (optionally with a CSS unit). The saved
 // attribute itself is never rewritten.
-const SAFE_COLOR = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%+\-deg/]+\)|var\(--[\w-]+\)|[a-z]+)$/i;
-export const iconColor = (c) => ('string' === typeof c && SAFE_COLOR.test(c.trim()) ? c.trim() : undefined);
+export const iconColor = (c) => ('string' === typeof c && sanitizeCSSValue(c) || undefined);
 const SAFE_SIZE = /^\d*\.?\d+(px|em|rem|%|vw|vh|pt)?$/i;
 export const iconSize = (s) => {
 	if ('number' === typeof s) return Number.isFinite(s) && s >= 0 ? s : undefined;

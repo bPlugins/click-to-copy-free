@@ -5,7 +5,7 @@ import { withSelect } from "@wordpress/data";
 
 import Settings from './Settings/Settings';
 
-import { tabController } from '../../../../bpl-tools/utils/functions';
+import { tabController } from '../../utils/functions';
 import Style from '../Common/Style';
 import Forms from '../../Forms';
 import ClipBoard from './ClipBoard';
@@ -25,7 +25,8 @@ const Edit = props => {
         
    
 
-    useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
+    // A new block gets its cId once; a saved one keeps it, so opening a post does not mark it as changed.
+    useEffect(() => { clientId && !attributes.cId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]);
 
     useEffect(() => tabController(), [isSelected]);
 

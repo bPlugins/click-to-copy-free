@@ -14,6 +14,14 @@
   "attributes": {
     "align": {
       "type": "string",
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "wide",
+        "full",
+        ""
+      ],
       "default": ""
     },
     "cId": {
@@ -257,8 +265,7 @@
     }
   },
   "editorScript": [
-    "file:./index.js",
-    "wp-api"
+    "file:./index.js"
   ],
   "editorStyle": "file:./index.css",
   "style": [
@@ -266,7 +273,6 @@
   ],
   "render": "file:./render.php",
   "viewScript": [
-    "file:./view.js",
-    "jquery"
+    "file:./view.js"
   ]
 }

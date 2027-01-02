@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@wordpress/components": "^29.0.0",
-    "immer": "^11.2.15",
+    "immer": "^11.2.26",
     "react-ace": "^13.0.0",
     "react-hot-toast": "^2.5.2",
     "react-justified-grid": "^1.0.0",

@@ -7,7 +7,7 @@
 		import "./style.scss";
 		import { safeHTML } from "./utils/safeHTML";
 
-		document.addEventListener("DOMContentLoaded", () => {
+		const showBlocks = () => {
 		const clickToCopyEles = document.querySelectorAll(
 			".wp-block-ctcb-click-to-copy"
 		);
@@ -28,7 +28,7 @@
 
 			clickToCopyEle?.removeAttribute("data-attributes");
 		});
-		});
+		};
 
 		const RenderForms = ({ attributes, clickToCopyEle }) => {
 		const { input, forms } = attributes;
@@ -66,3 +66,10 @@
 			</>
 		);
 		};
+
+		// A cache or speed plugin can load this file after the page is ready: show the blocks at once then.
+		if ("loading" === document.readyState) {
+			document.addEventListener("DOMContentLoaded", showBlocks);
+		} else {
+			showBlocks();
+		}

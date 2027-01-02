@@ -8,9 +8,9 @@ import '../../../../bpl-tools/Admin/Settings/style.scss';
 /**
  * Settings page: the "Load Google Fonts" setting (same look as the bpl-tools Settings page).
  *
- * Off on a new site: a Google font chosen in a block's Typography loads from Google only after an
- * administrator turns this on. A site that already showed a Google font before this setting existed
- * starts with it on (inc/class-ctcb-settings.php), so its blocks look the same after the update.
+ * Off until an administrator turns it on, also on a site updated from an earlier version: a Google font
+ * chosen in a block's Typography loads from Google only then. The note tells updated sites why their font
+ * looks different.
  * Saved by the AJAX action ctcb_save_google_fonts.
  */
 const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '' }) => {
@@ -54,6 +54,7 @@ const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '
 				<div>
 					<h2>{__('Load Google Fonts', 'click-to-copy')}</h2>
 					<p>{__('When this is on, a Google font chosen in a Click to Copy block\'s Typography is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor\'s browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor\'s device has it.', 'click-to-copy')}</p>
+					{!enabled && <p><strong>{__('Google Fonts are off. If a Click to Copy block looks different after an update, turn this on to load the font you chose. Your font choice is still saved in the block.', 'click-to-copy')}</strong></p>}
 				</div>
 			</header>
 

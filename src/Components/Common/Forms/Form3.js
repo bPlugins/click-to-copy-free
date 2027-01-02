@@ -8,7 +8,7 @@ const Form3 = ({ attributes, labelEl, InputEl, handleCopy, copied }) => {
     return <div className='inputForm inputForm3 ctcbInputForm ctcbInputForm3'>
         {label && labelEl}
 
-        <div className={`copyTextForm3 ctcbCopyTextForm3 ${copied && 'active ctcbActive'}`}>
+        <div className={`copyTextForm3 ctcbCopyTextForm3 ${copied ? 'active ctcbActive' : ''}`}>
             <Email attributes={attributes} InputEl={InputEl} />
         </div>
         <Button attributes={attributes} handleCopy={handleCopy} />

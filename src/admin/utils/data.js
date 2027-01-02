@@ -1,5 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import pluginIcon from "../images/icon-128x128.png";
+import { safeHTML } from "../../utils/safeHTML";
 import { chatgptPromptIcon, clickToCopyIcon, codeBlockIcon, neonCouponIcon, paletteSwatchesIcon, progressRingIcon, secretApiKeyIcon, terminalInstallIcon } from "../../utils/icons";
 
 const slug = 'click-to-copy';
@@ -49,7 +50,18 @@ export const dashboardInfo = (info) => {
   };
 }
 
-export const welcomeInfo = (adminUrl = "") => ({
+// The dashboard prints the step texts and changelog lines as HTML (<strong>, <code>). They are translated, so
+// they are cleaned first: a translation can add formatting, never a script.
+const cleanTexts = (info) => ({
+	...info,
+	gettingStarted: {
+		...info.gettingStarted,
+		tabs: info.gettingStarted.tabs.map((tab) => ({ ...tab, steps: tab.steps.map((step) => ({ ...step, body: safeHTML(step.body) })) })),
+	},
+	changelogs: info.changelogs.map((log) => ({ ...log, list: log.list.map(safeHTML) })),
+});
+
+export const welcomeInfo = (adminUrl = "") => cleanTexts({
 	// Hero card keyword chips
 	keywords: [__("One-Click Copy", "click-to-copy"), __("Shortcode", "click-to-copy"), __("5 Designs", "click-to-copy")],
 	keywordsLabel: __("Features", "click-to-copy"),
@@ -91,7 +103,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 					{
 						num: 1,
 						title: __("Create a ShortCode", "click-to-copy"),
-						body: __("Go to <strong>Click To Copy</strong> in your admin menu and click <strong>Add New</strong>.", "click-to-copy"),
+						body: __("Go to <strong>Click To Copy -> ShortCodes</strong> in your admin menu and click <strong>Add New</strong>.", "click-to-copy"),
 						link: { url: `${adminUrl}post-new.php?post_type=ctc`, label: __("Add New", "click-to-copy") },
 					},
 					{
@@ -119,7 +131,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 					{
 						num: 1,
 						title: __("Create a ShortCode", "click-to-copy"),
-						body: __("Go to <strong>Click To Copy -> Add New</strong> to build and publish a snippet, then copy its shortcode.", "click-to-copy"),
+						body: __("Go to <strong>Click To Copy -> ShortCodes</strong> and click <strong>Add New</strong> to build and publish a snippet, then copy its shortcode.", "click-to-copy"),
 						link: { url: `${adminUrl}post-new.php?post_type=ctc`, label: __("Add New", "click-to-copy") },
 					},
 					{
@@ -175,10 +187,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 			version: "2.0.8 - 20 December, 2026",
 			type: "update",
 			list: [
-				__("<strong>Update:</strong> Google Fonts load only when enabled in Settings (on automatically for sites that already use one).", "click-to-copy"),
+				__("<strong>Update:</strong> Google Fonts load only when an administrator turns them on in Settings, also after an update.", "click-to-copy"),
 				__("<strong>Update:</strong> The dashboard and editor no longer load images, prices or fonts from other servers.", "click-to-copy"),
 				__("<strong>Update:</strong> Removed the sale banner and deal page, and the Freemius opt-in.", "click-to-copy"),
 				__("<strong>Fix:</strong> Security hardening of the block output, the shortcode and the Start Now link.", "click-to-copy"),
+				__("<strong>Fix:</strong> Saved ShortCodes can no longer be listed by visitors who are not logged in.", "click-to-copy"),
+				__("<strong>Fix:</strong> Typed code is shown and copied exactly as typed.", "click-to-copy"),
+				__("<strong>Fix:</strong> 'Copied' is shown only when the text was copied, also on pages without https.", "click-to-copy"),
 			],
 		},
 		{
@@ -363,6 +378,11 @@ export const demoInfo = {
 
 }
 
+// Feature Comparison: what Pro adds. Updates are not named: the free plugin gets them too.
+export const compareCta = {
+	description: __("Upgrade to Pro for 10+ extra themes, 7 extra copy blocks and priority support, with a 14-day money-back guarantee.", "click-to-copy"),
+};
+
 export const pricingInfo = {
   logo: pluginIcon,
   pluginId: 20412,
@@ -374,4 +394,19 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
+  // The bpl-tools questions, without "prorate": every plan is a one-time payment.
+  faqs: [
+    {
+      q: __("Can I upgrade my plan later?", "click-to-copy"),
+      a: __("Yes - you can upgrade any time from your account.", "click-to-copy"),
+    },
+    {
+      q: __("Will I receive updates if I purchase a lifetime license?", "click-to-copy"),
+      a: __("Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees.", "click-to-copy"),
+    },
+    {
+      q: __("Do you offer refunds?", "click-to-copy"),
+      a: __("Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.", "click-to-copy"),
+    },
+  ],
 };

@@ -27,7 +27,8 @@
  *   .fcPlanPro stays: FeatureCompare builds it as `fcPlan${name}` for the "pro" plan.
  *
  * - Rules for WordPress controls that no panel of this block uses are dropped from index.css: date picker,
- *   checkbox, radio, toggle group, notice and token field. The range slider rules stay: the colour picker
+ *   checkbox, radio, toggle group, notice, token field and generated names (.css-…-Wrapper) that WordPress
+ *   does not print. The range slider rules stay: the colour picker
  *   shows sliders.
  *
  * - admin-dashboard.css: the global names of bpl-tools (--bpl-dashboard-* variables, bPl... / bpl... keyframes)
@@ -41,7 +42,7 @@ const FILES = ['index.css', 'index-rtl.css'];
 const INSIDE = ':where(.bPlTabPanel,.bPlDropdownPopover)';
 const UTILITY = /^\.(gap|mt|mb|ml|mr)\d+$/;
 
-const UNUSED_EDITOR = /\.(CalendarDay\w*|DayPickerNavigation\w*|help|helpItem|helpTooltip|rateUs|bPlAutoTab|bPlToolbar|bPlColorPopover|bPlCustomPopover\w*|flex[1-6]|bplItemTitle|addItem|itemAction|duplicateItem|removeItem|gap(0|3|5|10|15|20|35)|m[tb](0|3|15|30|35)|m[lr](0|3|5|10|15|20|30|35))(?![\w-])|\.components-(datetime|checkbox-control|radio-control|toggle-group-control|notice|form-token-field)/;
+const UNUSED_EDITOR = /\.(CalendarDay\w*|DayPickerNavigation\w*|help|helpItem|helpTooltip|rateUs|bPlAutoTab|bPlToolbar|bPlColorPopover|bPlCustomPopover\w*|flex[1-6]|bplItemTitle|addItem|itemAction|duplicateItem|removeItem|gap(0|3|5|10|15|20|35)|m[tb](0|3|15|30|35)|m[lr](0|3|5|10|15|20|30|35))(?![\w-])|\.components-(datetime|checkbox-control|radio-control|toggle-group-control|notice|form-token-field)|\.css-\w+-/;
 const UNUSED_DASHBOARD = /\.(dangerBadge|bPlVideoModal\w*|closeModal|settingsStatus\w*|dangerZone|isArmed|settingsCardBody|cleanup\w*|settingsWarn|settingsConfirmModal|confirm\w*|pricingLicense\w*|pricingMultiPlanFeatures|pricingFeatureCheck|pricingLoadingSpinner|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|fcSpinner|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|actions)(?![\w-])/;
 
 const scopeSelector = (sel) => {

@@ -14,31 +14,43 @@ import previewTheme4 from "../images/clicktocopytheme4.png";
   export const cssValue = (value) => ('string' === typeof value || 'number' === typeof value) ? sanitizeCSSValue(value) : 'undefined';
 
   // Each side is cleaned like other CSS values: "10px" stays "10px"; a missing side prints nothing.
-  export const getBoxValue = (object) => Object.values(object).map(v => (undefined === v || null === v) ? '' : cssValue(v)).join(" ");
+  // The sides print in the CSS order, also when a hand-typed block saves them in another one.
+  const SIDES = ['top', 'right', 'bottom', 'left'];
+  export const getBoxValue = (object) => Object.keys(object).sort((a, b) => SIDES.indexOf(a) - SIDES.indexOf(b)).map(k => object[k]).map(v => (undefined === v || null === v) ? '' : cssValue(v)).join(" ");
+
+  // Opening one settings panel closes the others. One listener per panel button, and only while this block's
+  // settings show, so the panels of other blocks are left alone.
+  const PANEL_BUTTONS = ".components-panel__body-title button";
+  const panelListeners = new WeakSet();
+  let isClosing = false;
+
+  function closeOtherPanels() {
+    // No .bPlTabPanel: another block is selected and WordPress kept this button for it.
+    if (isClosing || !document.querySelector(".bPlTabPanel")) {
+      return;
+    }
+
+    isClosing = true;
+    document.querySelectorAll(PANEL_BUTTONS).forEach((item) => {
+      if (item !== this && item.getAttribute("aria-expanded") === "true") {
+        item.click();
+      }
+    });
+    isClosing = false;
+  }
 
   export const tabController = () => {
     setTimeout(() => {
-      const panelBodies = document.querySelectorAll(
-        ".components-panel__body-title button"
-      );
-      panelBodies.forEach((item) => {
-        item.addEventListener("click", clickEveryItem);
-      });
-
-      function clickEveryItem() {
-        this.removeEventListener("click", clickEveryItem);
-        panelBodies.forEach((item) => {
-          if (
-            item.getAttribute("aria-expanded") === "true" &&
-            !item.isEqualNode(this)
-          ) {
-            item.click();
-          }
-        });
-        setTimeout(() => {
-          this.addEventListener("click", clickEveryItem);
-        }, 500);
+      if (!document.querySelector(".bPlTabPanel")) {
+        return;
       }
+
+      document.querySelectorAll(PANEL_BUTTONS).forEach((item) => {
+        if (!panelListeners.has(item)) {
+          panelListeners.add(item);
+          item.addEventListener("click", closeOtherPanels);
+        }
+      });
     }, 500);
   };
 

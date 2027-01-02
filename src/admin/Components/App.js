@@ -7,12 +7,12 @@
 		// is used, so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
 		import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 		import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-		import product from '../utils/product-20412.json';
+		import product from '../utils/product';
 		import GoogleFontsSetting from './GoogleFontsSetting';
 
 
 		import Layout from './Layout';
-		import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
+		import { compareCta, demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
 
 		const App = (props) => {
 			const {adminUrl } = props;
@@ -27,7 +27,7 @@
 
 					<Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />
 
-						<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />
+						<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} ctaBanner={compareCta} />} />
 
 
 						<Route path='settings' element={<GoogleFontsSetting {...props} />} />

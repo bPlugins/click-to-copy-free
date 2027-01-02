@@ -10,7 +10,7 @@ const Default = ({ attributes, labelEl, handleCopy, copied, InputEl }) => {
         <div className='inputForm ctcbInputForm'>
             {label && labelEl}
 
-            <div className={`copyText ctcbCopyText ${copied && 'active ctcbActive'}`}>
+            <div className={`copyText ctcbCopyText ${copied ? 'active ctcbActive' : ''}`}>
                 <Email attributes={attributes} InputEl={InputEl} />
 
                 <Button attributes={attributes} handleCopy={handleCopy} />

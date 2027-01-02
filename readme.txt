@@ -115,7 +115,7 @@ This is a block plugin: you create and edit it in the Gutenberg Block Editor. A 
 The plugin connects to the following services only in the cases described here.
 
 = Google Fonts =
-Used only when an administrator turns on "Load Google Fonts" (Click To Copy > Help And Demo > Settings; off on a new site, and on automatically when updating a site whose blocks already used a Google font). Then, on the pages that show a block with a Google font chosen in its Typography and in the block editor, the visitor's browser requests that font from fonts.googleapis.com and fonts.gstatic.com, which sends the visitor's IP address, browser details and the font name to Google.
+Used only when an administrator turns on "Load Google Fonts" (Click To Copy > Help And Demo > Settings; off until then, also after an update). Then, on the pages that show a block with a Google font chosen in its Typography and in the block editor, the visitor's browser requests that font from fonts.googleapis.com and fonts.gstatic.com, which sends the visitor's IP address, browser details and the font name to Google.
 Terms: https://developers.google.com/terms — Privacy: https://policies.google.com/privacy
 
 = Freemius checkout =
@@ -205,7 +205,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
  
 == Changelog ==
 = 2.0.8 - 20 December, 2026 =
-* Update: Google Fonts load only when "Load Google Fonts" is on in Settings (on automatically for sites whose blocks already use a Google font).
+* Update: Google Fonts load only when "Load Google Fonts" is on in Settings. It is off until an administrator turns it on, also after an update from an earlier version.
 * Update: The dashboard and the editor no longer load images, prices or fonts from other servers.
 * Update: Removed the sale banner, the deal page and the Freemius opt-in.
 * Update: Block API version 3.
@@ -216,6 +216,14 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Fix: Italian translations of the editor and dashboard load again.
 * Update: Removed the dashboard Blocks tab and the unused Pro badges; Pro demos are marked "(Pro)".
 * Update: immer 11 and React Router 7.18.
+* Update: The block no longer loads jQuery, which it did not use. A theme that needs jQuery must load it itself.
+* Update: The block no longer turns on smooth scrolling for the page.
+* Fix: A user with the Contributor role could save a label or content that ran a script, or change the look of the whole page.
+* Fix: Saved ShortCodes can no longer be listed by visitors who are not logged in.
+* Fix: Typed code such as a div tag, quotes and shortcodes is shown and copied as typed; the block no longer disappears.
+* Fix: "Copied" is shown only when the text was copied, also on pages without https.
+* Fix: Theme colours such as oklch() reach the copy icon, and the icon follows a new font size.
+* Fix: Long text without spaces wraps, and the block shows when its script loads late.
 
 = 2.0.7 - 02 December, 2026 =
 * Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

@@ -3,18 +3,29 @@ import Form1 from './Components/Common/Forms/Form1';
 import Form2 from './Components/Common/Forms/Form2';
 import Form3 from './Components/Common/Forms/Form3';
 import Form4 from './Components/Common/Forms/Form4';
+import { copyText } from './utils/copy';
 
 const Forms = ({ attributes, labelEl, InputEl, setCopied, copied, divRef }) => {
 	const { forms } = attributes;
 
 	function handleCopy() {
-		const text = divRef?.current?.innerText;
+		const el = divRef?.current;
 
-		navigator?.clipboard?.writeText(text);
-		setCopied(true);
-		setTimeout(() => {
-			setCopied(false);
-		}, 2000);
+		// While "Copied" is shown there is nothing new to copy (Theme 1 shows that word in place of the content).
+		if (!el || copied) {
+			return;
+		}
+
+		copyText(el).then((done) => {
+			if (!done) {
+				return;
+			}
+
+			setCopied(true);
+			setTimeout(() => {
+				setCopied(false);
+			}, 2000);
+		});
 	}
 
 	const globalFormsProps = {

@@ -1,9 +1,4 @@
-// Common CSS. Only on pages that show the block (WordPress.org guideline: no rules for the whole site).
-// Pages with the block behave as before; other pages are no longer affected.
-html:has(.wp-block-ctcb-click-to-copy) {
-	scroll-behavior: smooth;
-}
-
+// Only rules for the block itself (WordPress.org guideline: no rules for the whole page).
 .wp-block-ctcb-click-to-copy input:focus {
 	outline: none;
 	box-shadow: none;
@@ -17,6 +12,18 @@ html:has(.wp-block-ctcb-click-to-copy) {
 	}
 
 	.form {
+
+		// A long link or key without spaces wraps instead of running out of the box. break-word (not anywhere):
+		// the smallest width the block asks of its container stays the same, so layouts around it do not move.
+		.text {
+			min-width: 0;
+			overflow-wrap: break-word;
+		}
+
+		// Keyboard users see the browser's focus ring; a mouse click shows none, as before.
+		button.subBtn.ctcbSubBtn:focus-visible {
+			outline: revert;
+		}
 
 		.copyText {
 			margin-top: 15px;

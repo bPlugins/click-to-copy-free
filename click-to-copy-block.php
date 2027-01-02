@@ -52,6 +52,7 @@ if ( ! $ctcb_pro_active && ! defined( 'CTCB_VERSION' ) ) {
 
 	require_once CTCB_DIR_PATH . 'inc/class-ctcb-settings.php';
 	require_once CTCB_DIR_PATH . 'inc/AdminMenu.php';
+	require_once CTCB_DIR_PATH . 'inc/class-ctcb-rest-controller.php';
 	require_once CTCB_DIR_PATH . 'inc/ShortCode.php';
 
 	/**

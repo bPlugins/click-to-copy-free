@@ -26,6 +26,9 @@ const shownColors = (colors) =>
     ? Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, "string" === typeof v ? sanitizeCSSValue(v) : v]))
     : colors;
 
+// A font size is one value per device, or one number after picking a theme.
+const desktopSize = (typo) => ("object" === typeof typo?.fontSize ? typo.fontSize?.desktop : typo?.fontSize);
+
 
 
 const Style = ({ setAttributes, attributes}) => {
@@ -139,9 +142,11 @@ const Style = ({ setAttributes, attributes}) => {
                 label={__("Typography", "click-to-copy")}
                 value={btnTypo}
                 onChange={(val) => {
+                  // The icon follows a new font size and keeps its size when anything else changes.
+                  const nextSize = desktopSize(val);
                   setAttributes({
                     btnTypo: val,
-                    btnIcon: { ...btnIcon, size: btnTypo?.fontSize?.desktop },
+                    btnIcon: { ...btnIcon, size: nextSize && nextSize !== desktopSize(btnTypo) ? nextSize : btnIcon?.size },
                   });
                 }}
                 produce={produce}
